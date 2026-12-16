@@ -4,6 +4,7 @@ import {
   type CreateApplicationCredentialReq,
   type ListCredentialsData,
   type ListCredentialsResponses,
+  type ListApplicationCredentialScopesResponses,
   type ListApplicationCredentialsData,
   type ListApplicationCredentialsResponses,
   type RegenerateApplicationCredentialReq,
@@ -12,6 +13,7 @@ import {
   deleteApplicationCredential,
   getApplicationCredential,
   listCredentials,
+  listApplicationCredentialScopes,
   listApplicationCredentials,
   regenerateApplicationCredential,
   upsertApplicationCredential,
@@ -156,6 +158,29 @@ export class ApplicationCredentialAPI {
           credential_id: credentialId,
         },
         body: data,
+      }),
+    );
+  }
+
+  /**
+   * List the scopes an OAuth credential can request or keep.
+   * Only supported for OAuth credentials of an `http_bridge` DCR provider.
+   * @param applicationId The application ID.
+   * @param credentialId The credential ID.
+   * @returns The list of scopes.
+   * @throws {APIError} If the API request fails or network error occurs.
+   */
+  public async listScopes(
+    applicationId: string,
+    credentialId: string,
+  ): Promise<ListApplicationCredentialScopesResponses['200']> {
+    return transformResponse(
+      await listApplicationCredentialScopes({
+        client: this.client,
+        path: {
+          application_id: applicationId,
+          credential_id: credentialId,
+        },
       }),
     );
   }

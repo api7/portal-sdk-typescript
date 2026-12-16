@@ -31,20 +31,20 @@ paths:
       security:
         - BearerAuth: []
       parameters:
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/PageSize"
-        - $ref: "#/components/parameters/Direction"
-        - $ref: "#/components/parameters/DeveloperOrderBy"
-        - $ref: "#/components/parameters/Search"
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Direction'
+        - $ref: '#/components/parameters/DeveloperOrderBy'
+        - $ref: '#/components/parameters/Search'
       responses:
-        "200":
-          $ref: "#/components/responses/ListDeveloperResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/ListDeveloperResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
     post:
       tags:
         - Developer
@@ -57,17 +57,17 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateDeveloperReq"
+              $ref: '#/components/schemas/CreateDeveloperReq'
       responses:
-        "201":
-          $ref: "#/components/responses/DeveloperResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
-  "/api/developers/{developer_id}":
+        '201':
+          $ref: '#/components/responses/DeveloperResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/developers/{developer_id}':
     delete:
       tags:
         - Developer
@@ -76,18 +76,18 @@ paths:
       security:
         - BearerAuth: []
       parameters:
-        - $ref: "#/components/parameters/DeveloperID"
+        - $ref: '#/components/parameters/DeveloperID'
       responses:
-        "204":
-          $ref: "#/components/responses/response204"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
+        '204':
+          $ref: '#/components/responses/response204'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/components/responses/response404'
+        '500':
+          $ref: '#/components/responses/response500'
   /api/api_products:
     get:
       tags:
@@ -97,23 +97,23 @@ paths:
       security:
         - BearerAuth: []
       parameters:
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/PageSize"
-        - $ref: "#/components/parameters/Direction"
-        - $ref: "#/components/parameters/OrderBy"
-        - $ref: "#/components/parameters/Search"
-        - $ref: "#/components/parameters/APIProductSubscriptionStatus"
-        - $ref: "#/components/parameters/ApplicationIDInQuery"
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Direction'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/APIProductSubscriptionStatus'
+        - $ref: '#/components/parameters/ApplicationIDInQuery'
       responses:
-        "200":
-          $ref: "#/components/responses/ListAPIProductResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
-  "/api/api_products/{api_product_id}":
+        '200':
+          $ref: '#/components/responses/ListAPIProductResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/api_products/{api_product_id}':
     get:
       tags:
         - API Product
@@ -122,19 +122,19 @@ paths:
       security:
         - BearerAuth: []
       parameters:
-        - $ref: "#/components/parameters/APIProductID"
+        - $ref: '#/components/parameters/APIProductID'
       responses:
-        "200":
-          $ref: "#/components/responses/APIProductResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
-  "/api/api_products/{api_product_id}/subscriptions":
+        '200':
+          $ref: '#/components/responses/APIProductResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/components/responses/response404'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/api_products/{api_product_id}/subscriptions':
     post:
       tags:
         - API Product
@@ -144,22 +144,22 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/APIProductID"
+        - $ref: '#/components/parameters/APIProductID'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateAPIProductSubscriptionReq"
+              $ref: '#/components/schemas/CreateAPIProductSubscriptionReq'
       responses:
-        "201":
-          $ref: "#/components/responses/response201"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '201':
+          $ref: '#/components/responses/response201'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
   /api/subscriptions:
     get:
       tags:
@@ -170,23 +170,23 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/APIProductIDInQuery"
-        - $ref: "#/components/parameters/ApplicationIDInQuery"
-        - $ref: "#/components/parameters/SubscriptionStatusInQuery"
-        - $ref: "#/components/parameters/Search"
-        - $ref: "#/components/parameters/SubscriptionsOrderBy"
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/PageSize"
-        - $ref: "#/components/parameters/Direction"
+        - $ref: '#/components/parameters/APIProductIDInQuery'
+        - $ref: '#/components/parameters/ApplicationIDInQuery'
+        - $ref: '#/components/parameters/SubscriptionStatusInQuery'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/SubscriptionsOrderBy'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Direction'
       responses:
-        "200":
-          $ref: "#/components/responses/ListSubscriptionResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/ListSubscriptionResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
     post:
       tags:
         - Subscription
@@ -200,17 +200,17 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateSubscriptionReq"
+              $ref: '#/components/schemas/CreateSubscriptionReq'
       responses:
-        "201":
-          $ref: "#/components/responses/response201"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
-  "/api/subscriptions/{subscription_id}":
+        '201':
+          $ref: '#/components/responses/response201'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/subscriptions/{subscription_id}':
     delete:
       tags:
         - Subscription
@@ -220,18 +220,18 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/SubscriptionID"
+        - $ref: '#/components/parameters/SubscriptionID'
       responses:
-        "204":
-          $ref: "#/components/responses/response204"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
+        '204':
+          $ref: '#/components/responses/response204'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/components/responses/response404'
+        '500':
+          $ref: '#/components/responses/response500'
   /api/applications:
     post:
       tags:
@@ -246,16 +246,16 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateDeveloperApplicationReq"
+              $ref: '#/components/schemas/CreateDeveloperApplicationReq'
       responses:
-        "201":
-          $ref: "#/components/responses/DeveloperApplicationResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '201':
+          $ref: '#/components/responses/DeveloperApplicationResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
     get:
       tags:
         - Application
@@ -265,23 +265,23 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/APIProductIDInQuery"
-        - $ref: "#/components/parameters/Search"
-        - $ref: "#/components/parameters/LabelsMapInQuery"
-        - $ref: "#/components/parameters/OrderBy"
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/PageSize"
-        - $ref: "#/components/parameters/Direction"
+        - $ref: '#/components/parameters/APIProductIDInQuery'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/LabelsMapInQuery'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Direction'
       responses:
-        "200":
-          $ref: "#/components/responses/ListDeveloperApplicationResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
-  "/api/applications/{application_id}":
+        '200':
+          $ref: '#/components/responses/ListDeveloperApplicationResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/applications/{application_id}':
     get:
       tags:
         - Application
@@ -291,18 +291,18 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationID"
+        - $ref: '#/components/parameters/ApplicationID'
       responses:
-        "200":
-          $ref: "#/components/responses/DeveloperApplicationResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/DeveloperApplicationResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/components/responses/response404'
+        '500':
+          $ref: '#/components/responses/response500'
     put:
       tags:
         - Application
@@ -312,24 +312,24 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationID"
+        - $ref: '#/components/parameters/ApplicationID'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateDeveloperApplicationReq"
+              $ref: '#/components/schemas/CreateDeveloperApplicationReq'
       responses:
-        "200":
-          $ref: "#/components/responses/DeveloperApplicationResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/DeveloperApplicationResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/components/responses/response404'
+        '500':
+          $ref: '#/components/responses/response500'
     delete:
       tags:
         - Application
@@ -339,19 +339,19 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationID"
+        - $ref: '#/components/parameters/ApplicationID'
       responses:
-        "204":
-          $ref: "#/components/responses/response204"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
-  "/api/applications/{application_id}/credentials":
+        '204':
+          $ref: '#/components/responses/response204'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/components/responses/response404'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/applications/{application_id}/credentials':
     post:
       tags:
         - Credential
@@ -361,22 +361,28 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationID"
+        - $ref: '#/components/parameters/ApplicationID'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateApplicationCredentialReq"
+              $ref: '#/components/schemas/CreateApplicationCredentialReq'
       responses:
-        "201":
-          $ref: "#/components/responses/ApplicationCredentialResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '201':
+          $ref: '#/components/responses/ApplicationCredentialResponse'
+        '400':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404'
+        '429':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429'
+        '500':
+          $ref: '#/components/responses/response500'
+        '502':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502'
     get:
       tags:
         - Credential
@@ -386,47 +392,55 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationID"
-        - $ref: "#/components/parameters/AuthMethod"
-        - $ref: "#/components/parameters/ApplicationCredentialPluginName"
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/PageSize"
-        - $ref: "#/components/parameters/Direction"
-        - $ref: "#/components/parameters/CredentialOrderBy"
-        - $ref: "#/components/parameters/Search"
-        - $ref: "#/components/parameters/LabelsMapInQuery"
+        - $ref: '#/components/parameters/ApplicationID'
+        - $ref: '#/components/parameters/AuthMethod'
+        - $ref: '#/components/parameters/ApplicationCredentialPluginName'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Direction'
+        - $ref: '#/components/parameters/CredentialOrderBy'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/LabelsMapInQuery'
       responses:
-        "200":
-          $ref: "#/components/responses/ListApplicationCredentialResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
-  "/api/applications/{application_id}/credentials/{credential_id}":
+        '200':
+          $ref: '#/components/responses/ListApplicationCredentialResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/applications/{application_id}/credentials/{credential_id}':
     get:
       tags:
         - Credential
       summary: Get an application credential for Developer Portal
+      description: |-
+        For an OAuth credential of an `http_bridge` DCR provider, `oauth.redirect_uris`, `oauth.scope` and
+        `oauth.client_name` are read from the DCR provider on every call, and `oauth.etag` carries its `ETag`.
+        When the DCR provider cannot be read, the request fails; it never falls back to stored data.
       operationId: getApplicationCredential
       security:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationID"
-        - $ref: "#/components/parameters/ApplicationCredentialID"
+        - $ref: '#/components/parameters/ApplicationID'
+        - $ref: '#/components/parameters/ApplicationCredentialID'
       responses:
-        "200":
-          $ref: "#/components/responses/ApplicationCredentialResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/ApplicationCredentialResponse'
+        '400':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404'
+        '429':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429'
+        '500':
+          $ref: '#/components/responses/response500'
+        '502':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502'
     put:
       tags:
         - Credential
@@ -436,25 +450,35 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationID"
-        - $ref: "#/components/parameters/ApplicationCredentialID"
+        - $ref: '#/components/parameters/ApplicationID'
+        - $ref: '#/components/parameters/ApplicationCredentialID'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateApplicationCredentialReq"
+              $ref: '#/components/schemas/UpdateApplicationCredentialReq'
       responses:
-        "200":
-          $ref: "#/components/responses/ApplicationCredentialResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/ApplicationCredentialResponse'
+        '400':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404'
+        '412':
+          description: The `etag` does not match the current client at the DCR provider. The DCR provider's error fields are passed through.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DCRBridgeErrorResponse'
+        '429':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429'
+        '500':
+          $ref: '#/components/responses/response500'
+        '502':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502'
     delete:
       tags:
         - Credential
@@ -464,20 +488,24 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationID"
-        - $ref: "#/components/parameters/ApplicationCredentialID"
+        - $ref: '#/components/parameters/ApplicationID'
+        - $ref: '#/components/parameters/ApplicationCredentialID'
       responses:
-        "204":
-          $ref: "#/components/responses/response204"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
-  "/api/applications/{application_id}/credentials/{credential_id}/regenerate":
+        '204':
+          $ref: '#/components/responses/response204'
+        '400':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404'
+        '429':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429'
+        '500':
+          $ref: '#/components/responses/response500'
+        '502':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502'
+  '/api/applications/{application_id}/credentials/{credential_id}/regenerate':
     put:
       tags:
         - Credential
@@ -487,25 +515,57 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationID"
-        - $ref: "#/components/parameters/ApplicationCredentialID"
+        - $ref: '#/components/parameters/ApplicationID'
+        - $ref: '#/components/parameters/ApplicationCredentialID'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RegenerateApplicationCredentialReq"
+              $ref: '#/components/schemas/RegenerateApplicationCredentialReq'
       responses:
-        "200":
-          $ref: "#/components/responses/ApplicationCredentialResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/ApplicationCredentialResponse'
+        '400':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404'
+        '429':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429'
+        '500':
+          $ref: '#/components/responses/response500'
+        '502':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502'
+  '/api/applications/{application_id}/credentials/{credential_id}/scopes':
+    get:
+      tags:
+        - Credential
+      summary: List the scopes an OAuth credential can request or keep
+      description: Only supported for OAuth credentials of an `http_bridge` DCR provider. The scopes are read from the provider on every call.
+      operationId: listApplicationCredentialScopes
+      security:
+        - BearerAuth: []
+          DeveloperIDHeader: []
+      parameters:
+        - $ref: '#/components/parameters/ApplicationID'
+        - $ref: '#/components/parameters/ApplicationCredentialID'
+      responses:
+        '200':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/200'
+        '400':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404'
+        '429':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429'
+        '500':
+          $ref: '#/components/responses/response500'
+        '502':
+          $ref: '#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502'
   /api/applications/api_calls:
     get:
       tags:
@@ -517,20 +577,20 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationsIDs"
-        - $ref: "#/components/parameters/APIProductIDs"
-        - $ref: "#/components/parameters/CredentialIDs"
-        - $ref: "#/components/parameters/StartAt"
-        - $ref: "#/components/parameters/EndAt"
+        - $ref: '#/components/parameters/ApplicationsIDs'
+        - $ref: '#/components/parameters/APIProductIDs'
+        - $ref: '#/components/parameters/CredentialIDs'
+        - $ref: '#/components/parameters/StartAt'
+        - $ref: '#/components/parameters/EndAt'
       responses:
-        "200":
-          $ref: "#/components/responses/ListAPICallResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/ListAPICallResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
   /api/credentials:
     get:
       tags:
@@ -541,25 +601,25 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/ApplicationsIDs"
-        - $ref: "#/components/parameters/AuthMethod"
-        - $ref: "#/components/parameters/ApplicationCredentialPluginName"
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/PageSize"
-        - $ref: "#/components/parameters/Direction"
-        - $ref: "#/components/parameters/CredentialOrderBy"
-        - $ref: "#/components/parameters/Search"
-        - $ref: "#/components/parameters/LabelsMapInQuery"
+        - $ref: '#/components/parameters/ApplicationsIDs'
+        - $ref: '#/components/parameters/AuthMethod'
+        - $ref: '#/components/parameters/ApplicationCredentialPluginName'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Direction'
+        - $ref: '#/components/parameters/CredentialOrderBy'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/LabelsMapInQuery'
       responses:
-        "200":
-          $ref: "#/components/responses/ListApplicationCredentialResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
-  "/api/labels/{resource_type}":
+        '200':
+          $ref: '#/components/responses/ListApplicationCredentialResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/labels/{resource_type}':
     get:
       tags:
         - Label
@@ -569,35 +629,35 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/DeveloperPortalLabelResourceType"
+        - $ref: '#/components/parameters/DeveloperPortalLabelResourceType'
       responses:
-        "200":
-          $ref: "#/components/responses/ListLabelResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/ListLabelResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
   /api/system_settings/smtp_server_status:
     get:
       tags:
         - System Settings
       summary: Get SMTP server settings status
       operationId: getSMTPServerStatus
+      description: Get SMTP server settings status.
       security:
         - BearerAuth: []
           DeveloperIDHeader: []
-      description: Get SMTP server settings status.
       responses:
-        "200":
-          $ref: "#/components/responses/SMTPServerSettingsStatusResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/SMTPServerSettingsStatusResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
   /api/system_settings/public_access:
     get:
       tags:
@@ -607,14 +667,14 @@ paths:
       security:
         - BearerAuth: []
       responses:
-        "200":
-          $ref: "#/components/responses/PortalPublicAccessResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/PortalPublicAccessResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
   /api/dcr_providers:
     get:
       tags:
@@ -625,52 +685,115 @@ paths:
         - BearerAuth: []
           DeveloperIDHeader: []
       parameters:
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/PageSize"
-        - $ref: "#/components/parameters/Direction"
-        - $ref: "#/components/parameters/OrderBy"
-        - $ref: "#/components/parameters/Search"
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Direction'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/Search'
       responses:
-        "200":
-          $ref: "#/components/responses/ListDCRProviderResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/ListDCRProviderResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/dcr_providers/{dcr_provider_id}/scopes':
+    get:
+      tags:
+        - DCR Provider
+      summary: List the scopes a DCR provider offers to a new credential
+      description: Only supported for `http_bridge` DCR providers. The scopes are read from the provider on every call.
+      operationId: listDCRProviderScopes
+      security:
+        - BearerAuth: []
+          DeveloperIDHeader: []
+      parameters:
+        - name: dcr_provider_id
+          description: The unique identifier of the DCR provider.
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/ID'
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - list
+                  - total
+                properties:
+                  list:
+                    type: array
+                    description: The scopes the DCR provider offers.
+                    items:
+                      $ref: '#/components/schemas/DCRScope'
+                  total:
+                    $ref: '#/components/schemas/Total'
+        '400':
+          description: 'Bad request. When the DCR provider rejected the request, its error fields are passed through.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DCRBridgeErrorResponse'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          description: 'The resource, or its client at the DCR provider, was not found.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DCRBridgeErrorResponse'
+        '429':
+          description: The DCR provider is rate limiting requests.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DCRBridgeErrorResponse'
+        '500':
+          $ref: '#/components/responses/response500'
+        '502':
+          description: The DCR provider rejected the credentials configured on the DCR provider.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DCRBridgeErrorResponse'
   /api/approvals:
     get:
       tags:
         - Approval
       summary: List approvals
       operationId: listApprovals
-      description: List pending and processed approval workflow items for the current portal, such as API product subscriptions and developer registrations. Results are scoped to the portal of the request token.
+      description: 'List pending and processed approval workflow items for the current portal, such as API product subscriptions and developer registrations. Results are scoped to the portal of the request token.'
       parameters:
         - name: status
           in: query
           schema:
-            $ref: "#/components/schemas/ApprovalStatus"
+            $ref: '#/components/schemas/ApprovalStatus'
         - name: result
           in: query
           schema:
-            $ref: "#/components/schemas/ApprovalResult"
+            $ref: '#/components/schemas/ApprovalResult'
         - name: event
           in: query
           schema:
-            $ref: "#/components/schemas/ApprovalEvent"
+            $ref: '#/components/schemas/ApprovalEvent'
         - name: resource_type
           in: query
           schema:
-            $ref: "#/components/schemas/ApprovalResourceType"
+            $ref: '#/components/schemas/ApprovalResourceType'
         - name: resource_name
           in: query
           description: Resource name.
           schema:
             type: string
         - name: operator_name
-          in: query
           description: Operator name.
+          in: query
           schema:
             type: string
         - name: applicant_name
@@ -678,9 +801,9 @@ paths:
           description: Applicant name.
           schema:
             type: string
-        - $ref: "#/components/parameters/Page"
-        - $ref: "#/components/parameters/PageSize"
-        - $ref: "#/components/parameters/Direction"
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Direction'
         - name: order_by
           in: query
           schema:
@@ -691,43 +814,43 @@ paths:
               - applied_at
               - resource_name
               - operated_at
-        - $ref: "#/components/parameters/Search"
+        - $ref: '#/components/parameters/Search'
       responses:
-        "200":
-          $ref: "#/components/responses/ListApprovalResponse"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "500":
-          $ref: "#/components/responses/response500"
-  /api/approvals/{approval_id}/accept:
+        '200':
+          $ref: '#/components/responses/ListApprovalResponse'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/approvals/{approval_id}/accept':
     post:
       tags:
         - Approval
       summary: Accept an approval request
       operationId: acceptApproval
-      description: Approve a specific workflow request and apply the corresponding portal-side change, such as granting an API product subscription or accepting a developer sign-up.
+      description: 'Approve a specific workflow request and apply the corresponding portal-side change, such as granting an API product subscription or accepting a developer sign-up.'
       parameters:
-        - $ref: "#/components/parameters/ApprovalID"
+        - $ref: '#/components/parameters/ApprovalID'
       requestBody:
         required: false
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApprovalActionReq"
+              $ref: '#/components/schemas/ApprovalActionReq'
       responses:
-        "200":
-          $ref: "#/components/responses/response200"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
-  /api/approvals/{approval_id}/reject:
+        '200':
+          $ref: '#/components/responses/response200'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/components/responses/response404'
+        '500':
+          $ref: '#/components/responses/response500'
+  '/api/approvals/{approval_id}/reject':
     post:
       tags:
         - Approval
@@ -735,24 +858,24 @@ paths:
       operationId: rejectApproval
       description: Reject a specific workflow approval request so the requested action is not applied.
       parameters:
-        - $ref: "#/components/parameters/ApprovalID"
+        - $ref: '#/components/parameters/ApprovalID'
       requestBody:
         required: false
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApprovalActionReq"
+              $ref: '#/components/schemas/ApprovalActionReq'
       responses:
-        "200":
-          $ref: "#/components/responses/response200"
-        "400":
-          $ref: "#/components/responses/response400"
-        "401":
-          $ref: "#/components/responses/response401"
-        "404":
-          $ref: "#/components/responses/response404"
-        "500":
-          $ref: "#/components/responses/response500"
+        '200':
+          $ref: '#/components/responses/response200'
+        '400':
+          $ref: '#/components/responses/response400'
+        '401':
+          $ref: '#/components/responses/response401'
+        '404':
+          $ref: '#/components/responses/response404'
+        '500':
+          $ref: '#/components/responses/response500'
 components:
   securitySchemes:
     BearerAuth:
@@ -766,7 +889,7 @@ components:
     ID:
       description: The object ID.
       type: string
-      pattern: "^[a-zA-Z0-9-_.]+$"
+      pattern: '^[a-zA-Z0-9-_.]+$'
       minLength: 1
       maxLength: 256
       example: bd58fce2-b6cc-4d2d-a53c-6ce11b19c101
@@ -809,13 +932,13 @@ components:
         - updated_at
       properties:
         id:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
           description: The object ID.
         created_at:
-          $ref: "#/components/schemas/DateTime"
+          $ref: '#/components/schemas/DateTime'
           description: The time when the object was created in ISO 8601 format.
         updated_at:
-          $ref: "#/components/schemas/DateTime"
+          $ref: '#/components/schemas/DateTime'
           description: The time when the object was last updated in ISO 8601 format.
     SubscriptionStatus:
       type: string
@@ -832,25 +955,25 @@ components:
         - updated_at
       properties:
         id:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
           description: Developer ID.
         name:
           type: string
           description: Developer name.
           example: dev one
         last_active_at:
-          $ref: "#/components/schemas/DateTime"
+          $ref: '#/components/schemas/DateTime'
         created_at:
-          $ref: "#/components/schemas/DateTime"
+          $ref: '#/components/schemas/DateTime'
         updated_at:
-          $ref: "#/components/schemas/DateTime"
+          $ref: '#/components/schemas/DateTime'
     CreateDeveloperReq:
       type: object
       required:
         - developer_id
       properties:
         developer_id:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
     DCRProviderForDeveloper:
       type: object
       required:
@@ -859,7 +982,7 @@ components:
         - issuer
       properties:
         id:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
         name:
           type: string
           description: The name of the Dynamic Client Registration (DCR) Provider.
@@ -872,6 +995,69 @@ components:
         issuer:
           type: string
           description: The issuer URL of the Authorization Server.
+    DCRScope:
+      type: object
+      required:
+        - scope
+        - name
+        - description
+      properties:
+        scope:
+          type: string
+          description: 'The OAuth scope token, as it is written in the space-separated `scope` of a credential.'
+          example: 'employee:name'
+        name:
+          type: string
+          description: The human-readable scope title.
+          example: Employee Name (Read)
+        description:
+          type: string
+          description: What the scope grants access to.
+        extensions:
+          type: object
+          additionalProperties: true
+          description: 'Provider-specific scope attributes, passed through from the DCR provider unchanged.'
+          example:
+            category: Employee
+            deprecated: false
+            restricted: false
+    DCRBridgeErrorResponse:
+      type: object
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: integer
+          description: The HTTP status code of the error response.
+        message:
+          type: string
+          description: The error message. It is `error_description` when the DCR provider sent one.
+        error:
+          type: string
+          description: 'The RFC 7591 error code the DCR provider returned, passed through unchanged.'
+          example: invalid_client_metadata
+        error_description:
+          type: string
+          description: 'The error description the DCR provider returned, passed through unchanged.'
+        errors:
+          type: array
+          description: 'The field-level errors the DCR provider returned, passed through unchanged.'
+          items:
+            type: object
+            required:
+              - detail
+            properties:
+              pointer:
+                type: string
+                description: The RFC 6901 JSON Pointer to the rejected request field.
+                example: '#/scope'
+              detail:
+                type: string
+                description: A user-facing message about the rejected field.
+              code:
+                type: string
+                description: A machine-readable error code.
     APIProduct:
       description: The API product.
       oneOf:
@@ -894,7 +1080,7 @@ components:
                     - gateway
                   default: gateway
                 name:
-                  $ref: "#/components/schemas/Name"
+                  $ref: '#/components/schemas/Name'
                   example: Weather Insights API
                 logo:
                   type: string
@@ -904,7 +1090,7 @@ components:
                   description: The description of the API product.
                   example: The Weather Insights API provides real-time and historical weather data for any location worldwide.
                 labels:
-                  $ref: "#/components/schemas/LabelsMap"
+                  $ref: '#/components/schemas/LabelsMap'
                 auth:
                   type: object
                   description: The authentication configuration of the API product.
@@ -924,7 +1110,7 @@ components:
                         hide_credentials:
                           type: boolean
                           default: false
-                          description: "If true, do not pass the header or query string with key to upstream services."
+                          description: 'If true, do not pass the header or query string with key to upstream services.'
                         query:
                           type: string
                           default: apikey
@@ -941,7 +1127,7 @@ components:
                         hide_credentials:
                           type: boolean
                           default: false
-                          description: "If true, do not pass the header or query string with key to upstream services."
+                          description: 'If true, do not pass the header or query string with key to upstream services.'
                     dcr:
                       type: object
                       additionalProperties: false
@@ -950,20 +1136,20 @@ components:
                         - dcr_provider_id
                       properties:
                         dcr_provider_id:
-                          $ref: "#/components/schemas/ID"
+                          $ref: '#/components/schemas/ID'
                           description: ID of the DCR provider.
                 status:
-                  $ref: "#/components/schemas/APIProductStatus"
+                  $ref: '#/components/schemas/APIProductStatus'
                 subscription_auto_approval:
                   type: boolean
                   default: false
-                  description: "If true, the subscription is automatically approved."
+                  description: 'If true, the subscription is automatically approved.'
                 can_view_unsubscribed:
                   type: boolean
-                  description: "If true, developers can view the unsubscribed API."
+                  description: 'If true, developers can view the unsubscribed API.'
                   default: true
                 visibility:
-                  $ref: "#/components/schemas/Visibility"
+                  $ref: '#/components/schemas/Visibility'
                 raw_openapis:
                   type: array
                   description: An array of raw OpenAPI specifications. It is only returned when getting an API product.
@@ -976,7 +1162,7 @@ components:
                   format: int32
                   description: API count. It is only returned when listing API products.
                   example: 10
-            - $ref: "#/components/schemas/ResourceBasics"
+            - $ref: '#/components/schemas/ResourceBasics'
         - title: External API Product
           type: object
           allOf:
@@ -995,7 +1181,7 @@ components:
                         - external
                       default: external
                     name:
-                      $ref: "#/components/schemas/Name"
+                      $ref: '#/components/schemas/Name'
                     raw_openapis:
                       type: array
                       description: An array of raw OpenAPI specifications. It is only returned when getting an API product.
@@ -1004,9 +1190,9 @@ components:
                         description: The raw OpenAPI specification of the API product.
                         example: Raw OpenAPI spec
                     status:
-                      $ref: "#/components/schemas/APIProductStatus"
+                      $ref: '#/components/schemas/APIProductStatus'
                     visibility:
-                      $ref: "#/components/schemas/Visibility"
+                      $ref: '#/components/schemas/Visibility'
                 - anyOf:
                     - type: object
                       required:
@@ -1017,8 +1203,9 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 4096
-                          description: The server URL. It should be configured if the server URL is not defined in the OpenAPI spec.
-                          example: "http://localhost:8080"
+                          format: http_url
+                          description: The server URL. It must be an absolute `http` or `https` URL. It should be configured if the server URL is not defined in the OpenAPI spec.
+                          example: 'http://localhost:8080'
                     - type: object
                       required:
                         - server_urls
@@ -1030,10 +1217,11 @@ components:
                             type: string
                             minLength: 1
                             maxLength: 4096
-                          description: The server URLs. It should be configured if the server URLs are not defined in the OpenAPI spec.
+                            format: http_url
+                          description: The server URLs. Each must be an absolute `http` or `https` URL. It should be configured if the server URLs are not defined in the OpenAPI spec.
                           example:
-                            - "http://localhost:8080"
-                            - "http://localhost:8081"
+                            - 'http://localhost:8080'
+                            - 'http://localhost:8081'
             - type: object
               properties:
                 tags:
@@ -1051,7 +1239,7 @@ components:
                   format: int32
                   description: API count.
                   example: 10
-            - $ref: "#/components/schemas/ResourceBasics"
+            - $ref: '#/components/schemas/ResourceBasics'
     DeveloperApplicationBasics:
       description: The developer application response fields.
       type: object
@@ -1059,16 +1247,16 @@ components:
         - name
       properties:
         name:
-          $ref: "#/components/schemas/Name"
+          $ref: '#/components/schemas/Name'
         desc:
-          $ref: "#/components/schemas/Description"
+          $ref: '#/components/schemas/Description'
         labels:
-          $ref: "#/components/schemas/LabelsMap"
+          $ref: '#/components/schemas/LabelsMap'
     DeveloperApplication:
       description: The developer application.
       allOf:
-        - $ref: "#/components/schemas/DeveloperApplicationBasics"
-        - $ref: "#/components/schemas/ResourceBasics"
+        - $ref: '#/components/schemas/DeveloperApplicationBasics'
+        - $ref: '#/components/schemas/ResourceBasics'
     DeveloperApplicationWithSubscriptionStatus:
       description: The developer application with subscription status.
       allOf:
@@ -1078,17 +1266,17 @@ components:
               description: |
                 Indicates the subscription status of the application for a specific api_product. 
                 It is only returned when it is necessary to check the subscription status of applications for a specific api_product.
-              $ref: "#/components/schemas/SubscriptionStatus"
-        - $ref: "#/components/schemas/DeveloperApplication"
+              $ref: '#/components/schemas/SubscriptionStatus'
+        - $ref: '#/components/schemas/DeveloperApplication'
     CreateDeveloperApplicationReq:
       description: Create an application request.
       properties:
         name:
-          $ref: "#/components/schemas/Name"
+          $ref: '#/components/schemas/Name'
         desc:
-          $ref: "#/components/schemas/Description"
+          $ref: '#/components/schemas/Description'
         labels:
-          $ref: "#/components/schemas/LabelsMap"
+          $ref: '#/components/schemas/LabelsMap'
     CredentialType:
       type: string
       description: The type of the credential.
@@ -1105,24 +1293,24 @@ components:
         application_id:
           description: Application ID.
           example: default
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
         application_name:
-          $ref: "#/components/schemas/Name"
+          $ref: '#/components/schemas/Name'
         desc:
-          $ref: "#/components/schemas/Description"
+          $ref: '#/components/schemas/Description'
         labels:
-          $ref: "#/components/schemas/LabelsMap"
+          $ref: '#/components/schemas/LabelsMap'
     ApplicationCredentialBasics:
       description: The application credential response.
       type: object
       oneOf:
-        - $ref: "#/components/schemas/KeyAuthApplicationCredentialBasics"
-        - $ref: "#/components/schemas/BasicAuthApplicationCredentialBasics"
-        - $ref: "#/components/schemas/OAuthApplicationCredentialBasics"
+        - $ref: '#/components/schemas/KeyAuthApplicationCredentialBasics'
+        - $ref: '#/components/schemas/BasicAuthApplicationCredentialBasics'
+        - $ref: '#/components/schemas/OAuthApplicationCredentialBasics'
     KeyAuthApplicationCredentialBasics:
       description: Key Auth application credential response.
       allOf:
-        - $ref: "#/components/schemas/ApplicationCredentialBasicsCommon"
+        - $ref: '#/components/schemas/ApplicationCredentialBasicsCommon'
         - type: object
           required:
             - type
@@ -1134,7 +1322,7 @@ components:
                 - key-auth
               description: The credential type.
             name:
-              $ref: "#/components/schemas/Name"
+              $ref: '#/components/schemas/Name'
             key-auth:
               type: object
               description: Key Auth configuration.
@@ -1145,7 +1333,7 @@ components:
     BasicAuthApplicationCredentialBasics:
       description: Basic Auth application credential response.
       allOf:
-        - $ref: "#/components/schemas/ApplicationCredentialBasicsCommon"
+        - $ref: '#/components/schemas/ApplicationCredentialBasicsCommon'
         - type: object
           required:
             - type
@@ -1157,7 +1345,7 @@ components:
                 - basic-auth
               description: The credential type.
             name:
-              $ref: "#/components/schemas/Name"
+              $ref: '#/components/schemas/Name'
             basic-auth:
               type: object
               description: Basic Auth configuration.
@@ -1171,7 +1359,7 @@ components:
     OAuthApplicationCredentialBasics:
       description: OAuth application credential response.
       allOf:
-        - $ref: "#/components/schemas/ApplicationCredentialBasicsCommon"
+        - $ref: '#/components/schemas/ApplicationCredentialBasicsCommon'
         - type: object
           required:
             - type
@@ -1192,7 +1380,7 @@ components:
                   type: string
                   description: The DCR provider ID.
                 dcr_provider:
-                  $ref: "#/components/schemas/DCRProviderForDeveloper"
+                  $ref: '#/components/schemas/DCRProviderForDeveloper'
                 client_id:
                   type: string
                   description: The client ID.
@@ -1205,29 +1393,38 @@ components:
                   items:
                     type: string
                     minLength: 1
+                client_name:
+                  type: string
+                  description: The client name at the DCR provider. Only returned when getting a credential of an `http_bridge` DCR provider.
+                scope:
+                  type: string
+                  description: Space-separated OAuth scopes at the DCR provider. Only returned when getting a credential of an `http_bridge` DCR provider.
+                etag:
+                  type: string
+                  description: 'The version of the client at the DCR provider, to send back as `oauth.etag` on update. Only returned when getting a credential of an `http_bridge` DCR provider.'
     ApplicationCredential:
       description: The application credential.
       allOf:
-        - $ref: "#/components/schemas/ApplicationCredentialBasics"
-        - $ref: "#/components/schemas/ResourceBasics"
+        - $ref: '#/components/schemas/ApplicationCredentialBasics'
+        - $ref: '#/components/schemas/ResourceBasics'
     CreateApplicationCredentialReqCommon:
       type: object
       properties:
         desc:
-          $ref: "#/components/schemas/Description"
+          $ref: '#/components/schemas/Description'
         labels:
-          $ref: "#/components/schemas/LabelsMap"
+          $ref: '#/components/schemas/LabelsMap'
     CreateApplicationCredentialReq:
       description: Create an application credential request.
       type: object
       oneOf:
-        - $ref: "#/components/schemas/CreateKeyAuthApplicationCredentialReq"
-        - $ref: "#/components/schemas/CreateBasicAuthApplicationCredentialReq"
-        - $ref: "#/components/schemas/CreateOAuthApplicationCredentialReq"
+        - $ref: '#/components/schemas/CreateKeyAuthApplicationCredentialReq'
+        - $ref: '#/components/schemas/CreateBasicAuthApplicationCredentialReq'
+        - $ref: '#/components/schemas/CreateOAuthApplicationCredentialReq'
     CreateKeyAuthApplicationCredentialReq:
       description: Create a Key Auth application credential request.
       allOf:
-        - $ref: "#/components/schemas/CreateApplicationCredentialReqCommon"
+        - $ref: '#/components/schemas/CreateApplicationCredentialReqCommon'
         - type: object
           required:
             - type
@@ -1239,16 +1436,16 @@ components:
                 - key-auth
               description: The credential type.
             name:
-              $ref: "#/components/schemas/Name"
+              $ref: '#/components/schemas/Name'
             key-auth:
               type: object
               nullable: true
               additionalProperties: false
-              description: "Key Auth configuration. If null, key will be auto-generated."
+              description: 'Key Auth configuration. If null, key will be auto-generated.'
     CreateBasicAuthApplicationCredentialReq:
       description: Create a Basic Auth application credential request.
       allOf:
-        - $ref: "#/components/schemas/CreateApplicationCredentialReqCommon"
+        - $ref: '#/components/schemas/CreateApplicationCredentialReqCommon'
         - type: object
           required:
             - type
@@ -1261,7 +1458,7 @@ components:
                 - basic-auth
               description: The credential type.
             name:
-              $ref: "#/components/schemas/Name"
+              $ref: '#/components/schemas/Name'
             basic-auth:
               type: object
               additionalProperties: false
@@ -1278,7 +1475,7 @@ components:
     CreateOAuthApplicationCredentialReq:
       description: Create an OAuth application credential request.
       allOf:
-        - $ref: "#/components/schemas/CreateApplicationCredentialReqCommon"
+        - $ref: '#/components/schemas/CreateApplicationCredentialReqCommon'
         - type: object
           required:
             - type
@@ -1303,12 +1500,16 @@ components:
                   items:
                     type: string
                     minLength: 1
+                scope:
+                  type: string
+                  description: 'Space-separated OAuth scopes. Only supported for `http_bridge` DCR providers, which validate it.'
+                  example: 'openid employee:name'
     UpdateApplicationCredentialReq:
       description: Update an application credential request.
       type: object
       oneOf:
-        - $ref: "#/components/schemas/UpdateApplicationCredentialBasicsReq"
-        - $ref: "#/components/schemas/UpdateOAuthApplicationCredentialReq"
+        - $ref: '#/components/schemas/UpdateApplicationCredentialBasicsReq'
+        - $ref: '#/components/schemas/UpdateOAuthApplicationCredentialReq'
     UpdateApplicationCredentialBasicsReq:
       description: Update an application credential basics request.
       type: object
@@ -1324,11 +1525,11 @@ components:
             - basic-auth
           description: The credential type.
         name:
-          $ref: "#/components/schemas/Name"
+          $ref: '#/components/schemas/Name'
         desc:
-          $ref: "#/components/schemas/Description"
+          $ref: '#/components/schemas/Description'
         labels:
-          $ref: "#/components/schemas/LabelsMap"
+          $ref: '#/components/schemas/LabelsMap'
     UpdateOAuthApplicationCredentialReq:
       description: Update an OAuth application credential request.
       type: object
@@ -1343,9 +1544,9 @@ components:
             - oauth
           description: The credential type.
         desc:
-          $ref: "#/components/schemas/Description"
+          $ref: '#/components/schemas/Description'
         labels:
-          $ref: "#/components/schemas/LabelsMap"
+          $ref: '#/components/schemas/LabelsMap'
         oauth:
           type: object
           additionalProperties: false
@@ -1356,13 +1557,20 @@ components:
               items:
                 type: string
                 minLength: 1
+            scope:
+              type: string
+              description: 'Space-separated OAuth scopes, replacing the current ones. Only supported for `http_bridge` DCR providers, which validate it.'
+              example: 'openid employee:name'
+            etag:
+              type: string
+              description: 'The `oauth.etag` from reading the credential. When set, the update fails with 412 if the client changed at the DCR provider since. Only used for `http_bridge` DCR providers.'
     RegenerateApplicationCredentialReq:
       description: Regenerate an application credential request.
       type: object
       oneOf:
-        - $ref: "#/components/schemas/RegenerateKeyAuthApplicationCredentialReq"
-        - $ref: "#/components/schemas/RegenerateBasicAuthApplicationCredentialReq"
-        - $ref: "#/components/schemas/RegenerateOAuthApplicationCredentialReq"
+        - $ref: '#/components/schemas/RegenerateKeyAuthApplicationCredentialReq'
+        - $ref: '#/components/schemas/RegenerateBasicAuthApplicationCredentialReq'
+        - $ref: '#/components/schemas/RegenerateOAuthApplicationCredentialReq'
     RegenerateKeyAuthApplicationCredentialReq:
       description: Regenerate a Key Auth application credential request.
       type: object
@@ -1379,7 +1587,7 @@ components:
           type: object
           nullable: true
           additionalProperties: false
-          description: "Key Auth configuration. If null, key will be auto-generated."
+          description: 'Key Auth configuration. If null, key will be auto-generated.'
     RegenerateBasicAuthApplicationCredentialReq:
       description: Regenerate a Basic Auth application credential request.
       type: object
@@ -1438,24 +1646,24 @@ components:
         developer_name:
           type: string
         subscribed_at:
-          $ref: "#/components/schemas/DateTime"
+          $ref: '#/components/schemas/DateTime'
         application_id:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
         application_name:
-          $ref: "#/components/schemas/Name"
+          $ref: '#/components/schemas/Name'
         api_product_id:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
         api_product_name:
-          $ref: "#/components/schemas/Name"
+          $ref: '#/components/schemas/Name'
         status:
-          $ref: "#/components/schemas/SubscriptionStatus"
+          $ref: '#/components/schemas/SubscriptionStatus'
     CreateAPIProductSubscriptionReq:
       description: The request body for creating a subscription.
       type: object
       properties:
         application_id:
           description: Application ID.
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
       required:
         - application_id
     CreateSubscriptionReq:
@@ -1467,13 +1675,13 @@ components:
           minItems: 1
           items:
             description: The applications ids
-            $ref: "#/components/schemas/ID"
+            $ref: '#/components/schemas/ID'
         api_products:
           type: array
           minItems: 1
           items:
             description: The api products ids
-            $ref: "#/components/schemas/ID"
+            $ref: '#/components/schemas/ID'
       required:
         - applications
         - api_products
@@ -1499,7 +1707,7 @@ components:
       properties:
         portal_public_access:
           type: boolean
-          description: "If true, allow public access to the developer portal."
+          description: 'If true, allow public access to the developer portal.'
     SMTPServerSettingsStatus:
       type: object
       required:
@@ -1517,9 +1725,9 @@ components:
         - api_calls
       properties:
         api_product_id:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
         api_product_name:
-          $ref: "#/components/schemas/Name"
+          $ref: '#/components/schemas/Name'
         hour_timestamp:
           description: The object timestamp.
           type: integer
@@ -1531,11 +1739,11 @@ components:
     APIProductWithSubscriptionStatus:
       description: The API product with subscription status.
       allOf:
-        - $ref: "#/components/schemas/APIProduct"
+        - $ref: '#/components/schemas/APIProduct'
         - type: object
           properties:
             subscription_status:
-              $ref: "#/components/schemas/SubscriptionStatus"
+              $ref: '#/components/schemas/SubscriptionStatus'
     Visibility:
       type: string
       enum:
@@ -1550,6 +1758,12 @@ components:
         - draft
         - published
       default: draft
+    ApprovalEvent:
+      type: string
+      description: Approval event.
+      enum:
+        - api_product_subscription
+        - developer_registration
     ApprovalStatus:
       type: string
       description: Approval status.
@@ -1563,12 +1777,6 @@ components:
         - accepted
         - rejected
         - cancelled
-    ApprovalEvent:
-      type: string
-      description: Approval event.
-      enum:
-        - api_product_subscription
-        - developer_registration
     ApprovalResourceType:
       type: string
       description: Resource type.
@@ -1588,7 +1796,7 @@ components:
         type: integer
         format: int32
         minimum: 1
-      description: "Page number of the listed resources. Used together with `page_size`. For example, when there are 13 resources in total, if the query parameters are `page=1&page_size=10`, the GET response will show the route `total` as `13` and display 10 resources in the first page. If the query parameters are `page=2&page_size=10`, the GET response will show the route `total` as `13` and display 3 resources in the second page."
+      description: 'Page number of the listed resources. Used together with `page_size`. For example, when there are 13 resources in total, if the query parameters are `page=1&page_size=10`, the GET response will show the route `total` as `13` and display 10 resources in the first page. If the query parameters are `page=2&page_size=10`, the GET response will show the route `total` as `13` and display 3 resources in the second page.'
       in: query
     PageSize:
       name: page_size
@@ -1596,7 +1804,7 @@ components:
         type: integer
         format: int32
         minimum: 1
-      description: "Number of resources listed per page. Used together with `page`. For example, when there are 13 resources in total, if the query parameters are `page=1&page_size=10`, the GET response will show the route `total` as `13` and display 10 resources in the first page. If the query parameters are `page=2&page_size=10`, the GET response will show the route `total` as `13` and display 3 resources in the second page."
+      description: 'Number of resources listed per page. Used together with `page`. For example, when there are 13 resources in total, if the query parameters are `page=1&page_size=10`, the GET response will show the route `total` as `13` and display 10 resources in the first page. If the query parameters are `page=2&page_size=10`, the GET response will show the route `total` as `13` and display 3 resources in the second page.'
       in: query
     Direction:
       name: direction
@@ -1618,7 +1826,7 @@ components:
         enum:
           - created_at
           - updated_at
-        description: "Field used to order resources, either `created_at` or `updated_at`."
+        description: 'Field used to order resources, either `created_at` or `updated_at`.'
     Search:
       name: search
       in: query
@@ -1640,14 +1848,14 @@ components:
       in: path
       required: true
       schema:
-        $ref: "#/components/schemas/ID"
+        $ref: '#/components/schemas/ID'
         default: default
     ApplicationIDInQuery:
       name: application_id
       in: query
       required: false
       schema:
-        $ref: "#/components/schemas/ID"
+        $ref: '#/components/schemas/ID'
     ApplicationsIDs:
       name: application_id
       in: query
@@ -1655,14 +1863,14 @@ components:
       schema:
         type: array
         items:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
     ApplicationCredentialID:
       name: credential_id
       description: The unique identifier of the application credential.
       in: path
       required: true
       schema:
-        $ref: "#/components/schemas/ID"
+        $ref: '#/components/schemas/ID'
     AuthMethod:
       name: auth_method
       description: The authentication method of the developer credential.
@@ -1676,12 +1884,12 @@ components:
           - oauth
     ApplicationCredentialPluginName:
       name: plugin_name
-      description: "The plugin name of the application credential, recommended to use `auth_method` instead."
+      description: 'The plugin name of the application credential, recommended to use `auth_method` instead.'
       in: query
       required: false
       deprecated: true
       schema:
-        $ref: "#/components/schemas/Name"
+        $ref: '#/components/schemas/Name'
     CredentialOrderBy:
       name: order_by
       in: query
@@ -1697,14 +1905,14 @@ components:
       name: subscription_status
       in: query
       schema:
-        $ref: "#/components/schemas/SubscriptionStatus"
+        $ref: '#/components/schemas/SubscriptionStatus'
     SubscriptionStatusInQuery:
       name: status
       in: query
       schema:
         type: array
         items:
-          $ref: "#/components/schemas/SubscriptionStatus"
+          $ref: '#/components/schemas/SubscriptionStatus'
     DeveloperOrderBy:
       name: order_by
       in: query
@@ -1740,14 +1948,14 @@ components:
       in: path
       required: true
       schema:
-        $ref: "#/components/schemas/ID"
+        $ref: '#/components/schemas/ID'
     APIProductIDInQuery:
       name: api_product_id
       description: The API product ID.
       in: query
       required: false
       schema:
-        $ref: "#/components/schemas/ID"
+        $ref: '#/components/schemas/ID'
     APIProductIDs:
       name: api_product_id
       description: The API product IDs.
@@ -1756,32 +1964,32 @@ components:
       schema:
         type: array
         items:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
     APIProductServiceIDInQuery:
       name: service_id
       description: The unique identifier of the service in the API product.
       in: query
       required: true
       schema:
-        $ref: "#/components/schemas/ID"
+        $ref: '#/components/schemas/ID'
     SubscriptionID:
       name: subscription_id
       in: path
       required: true
       schema:
-        $ref: "#/components/schemas/ID"
+        $ref: '#/components/schemas/ID'
     CredentialIDs:
       name: credential_id
       in: query
       schema:
         type: array
         items:
-          $ref: "#/components/schemas/ID"
+          $ref: '#/components/schemas/ID'
     LabelsMapInQuery:
       name: labels
       in: query
       required: false
-      description: "Label(s) to filter resources by. The format is `labels[key]=value` and should be URL-encoded."
+      description: 'Label(s) to filter resources by. The format is `labels[key]=value` and should be URL-encoded.'
       schema:
         type: string
         minLength: 1
@@ -1802,7 +2010,7 @@ components:
       description: Approval ID.
       required: true
       schema:
-        $ref: "#/components/schemas/ID"
+        $ref: '#/components/schemas/ID'
   responses:
     response200:
       description: The operation was successful.
@@ -1870,13 +2078,13 @@ components:
     response500:
       description: Internal server error.
     DeveloperApplicationResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/DeveloperApplication"
+            $ref: '#/components/schemas/DeveloperApplication'
     ListDeveloperApplicationResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
@@ -1889,17 +2097,17 @@ components:
                 type: array
                 description: An array of developer applications.
                 items:
-                  $ref: "#/components/schemas/DeveloperApplicationWithSubscriptionStatus"
+                  $ref: '#/components/schemas/DeveloperApplicationWithSubscriptionStatus'
               total:
-                $ref: "#/components/schemas/Total"
+                $ref: '#/components/schemas/Total'
     ApplicationCredentialResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/ApplicationCredential"
+            $ref: '#/components/schemas/ApplicationCredential'
     ListApplicationCredentialResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
@@ -1912,17 +2120,17 @@ components:
                 type: array
                 description: An array of application credentials.
                 items:
-                  $ref: "#/components/schemas/ApplicationCredential"
+                  $ref: '#/components/schemas/ApplicationCredential'
               total:
-                $ref: "#/components/schemas/Total"
+                $ref: '#/components/schemas/Total'
     APIProductResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/APIProductWithSubscriptionStatus"
+            $ref: '#/components/schemas/APIProductWithSubscriptionStatus'
     ListAPIProductResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
@@ -1935,11 +2143,11 @@ components:
                 type: array
                 description: An array of API products.
                 items:
-                  $ref: "#/components/schemas/APIProductWithSubscriptionStatus"
+                  $ref: '#/components/schemas/APIProductWithSubscriptionStatus'
               total:
-                $ref: "#/components/schemas/Total"
+                $ref: '#/components/schemas/Total'
     ListDCRProviderResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
@@ -1952,11 +2160,11 @@ components:
                 type: array
                 description: An array of DCR providers.
                 items:
-                  $ref: "#/components/schemas/DCRProviderForDeveloper"
+                  $ref: '#/components/schemas/DCRProviderForDeveloper'
               total:
-                $ref: "#/components/schemas/Total"
+                $ref: '#/components/schemas/Total'
     ListSubscriptionResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
@@ -1969,17 +2177,17 @@ components:
                 type: array
                 description: An array of subscriptions.
                 items:
-                  $ref: "#/components/schemas/Subscription"
+                  $ref: '#/components/schemas/Subscription'
               total:
-                $ref: "#/components/schemas/Total"
+                $ref: '#/components/schemas/Total'
     DeveloperResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/Developer"
+            $ref: '#/components/schemas/Developer'
     ListDeveloperResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
@@ -1992,11 +2200,11 @@ components:
                 type: array
                 description: An array of developers.
                 items:
-                  $ref: "#/components/schemas/Developer"
+                  $ref: '#/components/schemas/Developer'
               total:
-                $ref: "#/components/schemas/Total"
+                $ref: '#/components/schemas/Total'
     ListAPICallResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
@@ -2009,29 +2217,29 @@ components:
                 type: array
                 description: An array of API calls.
                 items:
-                  $ref: "#/components/schemas/APICall"
+                  $ref: '#/components/schemas/APICall'
               total:
-                $ref: "#/components/schemas/Total"
+                $ref: '#/components/schemas/Total'
     ListLabelResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/AllLabels"
+            $ref: '#/components/schemas/AllLabels'
     SMTPServerSettingsStatusResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/SMTPServerSettingsStatus"
+            $ref: '#/components/schemas/SMTPServerSettingsStatus'
     PortalPublicAccessResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/PortalPublicAccess"
+            $ref: '#/components/schemas/PortalPublicAccess'
     ListApprovalResponse:
-      description: ""
+      description: ''
       content:
         application/json:
           schema:
@@ -2045,7 +2253,7 @@ components:
                 description: An array of approvals.
                 items:
                   allOf:
-                    - $ref: "#/components/schemas/ResourceBasics"
+                    - $ref: '#/components/schemas/ResourceBasics'
                     - type: object
                       required:
                         - event
@@ -2053,13 +2261,13 @@ components:
                         - resource_type
                       properties:
                         event:
-                          $ref: "#/components/schemas/ApprovalEvent"
+                          $ref: '#/components/schemas/ApprovalEvent'
                         status:
-                          $ref: "#/components/schemas/ApprovalStatus"
+                          $ref: '#/components/schemas/ApprovalStatus'
                         result:
-                          $ref: "#/components/schemas/ApprovalResult"
+                          $ref: '#/components/schemas/ApprovalResult'
                         resource_type:
-                          $ref: "#/components/schemas/ApprovalResourceType"
+                          $ref: '#/components/schemas/ApprovalResourceType'
                         resource_id:
                           type: string
                           description: The id of the resource being approved (e.g. the API product id).
@@ -2080,10 +2288,10 @@ components:
                           description: The name of who processed the request.
                         metadata:
                           type: string
-                          description: Opaque JSON string with extra processing context. When `operator_id` is `developer_portal_admin`, it holds the acting platform admin's identity, e.g. `{"operator_id":"...","operator_name":"..."}`.
+                          description: 'Opaque JSON string with extra processing context. When `operator_id` is `developer_portal_admin`, it holds the acting platform admin''s identity, e.g. `{"operator_id":"...","operator_name":"..."}`.'
                         applied_at:
-                          $ref: "#/components/schemas/DateTime"
+                          $ref: '#/components/schemas/DateTime'
                         operated_at:
-                          $ref: "#/components/schemas/DateTime"
+                          $ref: '#/components/schemas/DateTime'
               total:
-                $ref: "#/components/schemas/Total"
+                $ref: '#/components/schemas/Total'

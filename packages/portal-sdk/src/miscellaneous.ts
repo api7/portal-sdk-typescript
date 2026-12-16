@@ -2,9 +2,11 @@ import { Client } from './generated/client/types.gen.js';
 import {
   type AllLabels,
   type DeveloperPortalLabelResourceType,
+  type ListDcrProviderScopesResponses,
   type ListDcrProvidersData,
   type ListDcrProvidersResponses,
   getPublicAccessSettings,
+  listDcrProviderScopes,
   listDcrProviders,
   listLabels,
 } from './generated/index.js';
@@ -24,6 +26,24 @@ export class DCRProviderAPI {
   ): Promise<ListDcrProvidersResponses['200']> {
     return transformResponse(
       await listDcrProviders({ client: this.client, query }),
+    );
+  }
+
+  /**
+   * List the scopes a DCR provider offers to a new credential.
+   * Only supported for `http_bridge` DCR providers.
+   * @param dcrProviderId The DCR provider ID.
+   * @returns The list of scopes.
+   * @throws {APIError} If the API request fails or network error occurs.
+   */
+  public async listScopes(
+    dcrProviderId: string,
+  ): Promise<ListDcrProviderScopesResponses['200']> {
+    return transformResponse(
+      await listDcrProviderScopes({
+        client: this.client,
+        path: { dcr_provider_id: dcrProviderId },
+      }),
     );
   }
 }

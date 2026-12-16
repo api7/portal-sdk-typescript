@@ -3,7 +3,7 @@
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
 import { createApplicationCredentialResponseTransformer, createDeveloperApplicationResponseTransformer, createDeveloperResponseTransformer, getApplicationCredentialResponseTransformer, getDeveloperApplicationResponseTransformer, listApplicationCredentialsResponseTransformer, listApprovalsResponseTransformer, listCredentialsResponseTransformer, listDeveloperApplicationsResponseTransformer, listDevelopersResponseTransformer, listSubscriptionsResponseTransformer, regenerateApplicationCredentialResponseTransformer, updateDeveloperApplicationResponseTransformer, upsertApplicationCredentialResponseTransformer } from './transformers.gen.js';
-import type { AcceptApprovalData, AcceptApprovalErrors, AcceptApprovalResponses, CreateApiProductSubscriptionData, CreateApiProductSubscriptionErrors, CreateApiProductSubscriptionResponses, CreateApplicationCredentialData, CreateApplicationCredentialErrors, CreateApplicationCredentialResponses, CreateDeveloperApplicationData, CreateDeveloperApplicationErrors, CreateDeveloperApplicationResponses, CreateDeveloperData, CreateDeveloperErrors, CreateDeveloperResponses, CreateSubscriptionData, CreateSubscriptionErrors, CreateSubscriptionResponses, DeleteApplicationCredentialData, DeleteApplicationCredentialErrors, DeleteApplicationCredentialResponses, DeleteDeveloperApplicationData, DeleteDeveloperApplicationErrors, DeleteDeveloperApplicationResponses, DeleteDeveloperData, DeleteDeveloperErrors, DeleteDeveloperResponses, DeleteSubscriptionData, DeleteSubscriptionErrors, DeleteSubscriptionResponses, GetApiCallsData, GetApiCallsErrors, GetApiCallsResponses, GetApiProductData, GetApiProductErrors, GetApiProductResponses, GetApplicationCredentialData, GetApplicationCredentialErrors, GetApplicationCredentialResponses, GetDeveloperApplicationData, GetDeveloperApplicationErrors, GetDeveloperApplicationResponses, GetPublicAccessSettingsData, GetPublicAccessSettingsErrors, GetPublicAccessSettingsResponses, GetSmtpServerStatusData, GetSmtpServerStatusErrors, GetSmtpServerStatusResponses, ListApiProductsData, ListApiProductsErrors, ListApiProductsResponses, ListApplicationCredentialsData, ListApplicationCredentialsErrors, ListApplicationCredentialsResponses, ListApprovalsData, ListApprovalsErrors, ListApprovalsResponses, ListCredentialsData, ListCredentialsErrors, ListCredentialsResponses, ListDcrProvidersData, ListDcrProvidersErrors, ListDcrProvidersResponses, ListDeveloperApplicationsData, ListDeveloperApplicationsErrors, ListDeveloperApplicationsResponses, ListDevelopersData, ListDevelopersErrors, ListDevelopersResponses, ListLabelsData, ListLabelsErrors, ListLabelsResponses, ListSubscriptionsData, ListSubscriptionsErrors, ListSubscriptionsResponses, RegenerateApplicationCredentialData, RegenerateApplicationCredentialErrors, RegenerateApplicationCredentialResponses, RejectApprovalData, RejectApprovalErrors, RejectApprovalResponses, UpdateDeveloperApplicationData, UpdateDeveloperApplicationErrors, UpdateDeveloperApplicationResponses, UpsertApplicationCredentialData, UpsertApplicationCredentialErrors, UpsertApplicationCredentialResponses } from './types.gen.js';
+import type { AcceptApprovalData, AcceptApprovalErrors, AcceptApprovalResponses, CreateApiProductSubscriptionData, CreateApiProductSubscriptionErrors, CreateApiProductSubscriptionResponses, CreateApplicationCredentialData, CreateApplicationCredentialErrors, CreateApplicationCredentialResponses, CreateDeveloperApplicationData, CreateDeveloperApplicationErrors, CreateDeveloperApplicationResponses, CreateDeveloperData, CreateDeveloperErrors, CreateDeveloperResponses, CreateSubscriptionData, CreateSubscriptionErrors, CreateSubscriptionResponses, DeleteApplicationCredentialData, DeleteApplicationCredentialErrors, DeleteApplicationCredentialResponses, DeleteDeveloperApplicationData, DeleteDeveloperApplicationErrors, DeleteDeveloperApplicationResponses, DeleteDeveloperData, DeleteDeveloperErrors, DeleteDeveloperResponses, DeleteSubscriptionData, DeleteSubscriptionErrors, DeleteSubscriptionResponses, GetApiCallsData, GetApiCallsErrors, GetApiCallsResponses, GetApiProductData, GetApiProductErrors, GetApiProductResponses, GetApplicationCredentialData, GetApplicationCredentialErrors, GetApplicationCredentialResponses, GetDeveloperApplicationData, GetDeveloperApplicationErrors, GetDeveloperApplicationResponses, GetPublicAccessSettingsData, GetPublicAccessSettingsErrors, GetPublicAccessSettingsResponses, GetSmtpServerStatusData, GetSmtpServerStatusErrors, GetSmtpServerStatusResponses, ListApiProductsData, ListApiProductsErrors, ListApiProductsResponses, ListApplicationCredentialScopesData, ListApplicationCredentialScopesErrors, ListApplicationCredentialScopesResponses, ListApplicationCredentialsData, ListApplicationCredentialsErrors, ListApplicationCredentialsResponses, ListApprovalsData, ListApprovalsErrors, ListApprovalsResponses, ListCredentialsData, ListCredentialsErrors, ListCredentialsResponses, ListDcrProviderScopesData, ListDcrProviderScopesErrors, ListDcrProviderScopesResponses, ListDcrProvidersData, ListDcrProvidersErrors, ListDcrProvidersResponses, ListDeveloperApplicationsData, ListDeveloperApplicationsErrors, ListDeveloperApplicationsResponses, ListDevelopersData, ListDevelopersErrors, ListDevelopersResponses, ListLabelsData, ListLabelsErrors, ListLabelsResponses, ListSubscriptionsData, ListSubscriptionsErrors, ListSubscriptionsResponses, RegenerateApplicationCredentialData, RegenerateApplicationCredentialErrors, RegenerateApplicationCredentialResponses, RejectApprovalData, RejectApprovalErrors, RejectApprovalResponses, UpdateDeveloperApplicationData, UpdateDeveloperApplicationErrors, UpdateDeveloperApplicationResponses, UpsertApplicationCredentialData, UpsertApplicationCredentialErrors, UpsertApplicationCredentialResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -189,6 +189,10 @@ export const deleteApplicationCredential = <ThrowOnError extends boolean = false
 
 /**
  * Get an application credential for Developer Portal
+ *
+ * For an OAuth credential of an `http_bridge` DCR provider, `oauth.redirect_uris`, `oauth.scope` and
+ * `oauth.client_name` are read from the DCR provider on every call, and `oauth.etag` carries its `ETag`.
+ * When the DCR provider cannot be read, the request fails; it never falls back to stored data.
  */
 export const getApplicationCredential = <ThrowOnError extends boolean = false>(options: Options<GetApplicationCredentialData, ThrowOnError>): RequestResult<GetApplicationCredentialResponses, GetApplicationCredentialErrors, ThrowOnError> => (options.client ?? client).get<GetApplicationCredentialResponses, GetApplicationCredentialErrors, ThrowOnError>({
     responseTransformer: getApplicationCredentialResponseTransformer,
@@ -223,6 +227,17 @@ export const regenerateApplicationCredential = <ThrowOnError extends boolean = f
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * List the scopes an OAuth credential can request or keep
+ *
+ * Only supported for OAuth credentials of an `http_bridge` DCR provider. The scopes are read from the provider on every call.
+ */
+export const listApplicationCredentialScopes = <ThrowOnError extends boolean = false>(options: Options<ListApplicationCredentialScopesData, ThrowOnError>): RequestResult<ListApplicationCredentialScopesResponses, ListApplicationCredentialScopesErrors, ThrowOnError> => (options.client ?? client).get<ListApplicationCredentialScopesResponses, ListApplicationCredentialScopesErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/api/applications/{application_id}/credentials/{credential_id}/scopes',
+    ...options
 });
 
 /**
@@ -281,6 +296,17 @@ export const getPublicAccessSettings = <ThrowOnError extends boolean = false>(op
 export const listDcrProviders = <ThrowOnError extends boolean = false>(options?: Options<ListDcrProvidersData, ThrowOnError>): RequestResult<ListDcrProvidersResponses, ListDcrProvidersErrors, ThrowOnError> => (options?.client ?? client).get<ListDcrProvidersResponses, ListDcrProvidersErrors, ThrowOnError>({
     responseType: 'json',
     url: '/api/dcr_providers',
+    ...options
+});
+
+/**
+ * List the scopes a DCR provider offers to a new credential
+ *
+ * Only supported for `http_bridge` DCR providers. The scopes are read from the provider on every call.
+ */
+export const listDcrProviderScopes = <ThrowOnError extends boolean = false>(options: Options<ListDcrProviderScopesData, ThrowOnError>): RequestResult<ListDcrProviderScopesResponses, ListDcrProviderScopesErrors, ThrowOnError> => (options.client ?? client).get<ListDcrProviderScopesResponses, ListDcrProviderScopesErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/api/dcr_providers/{dcr_provider_id}/scopes',
     ...options
 });
 
