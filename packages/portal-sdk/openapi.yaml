@@ -372,11 +372,17 @@ paths:
         "201":
           $ref: "#/components/responses/ApplicationCredentialResponse"
         "400":
-          $ref: "#/components/responses/response400"
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400"
         "401":
           $ref: "#/components/responses/response401"
+        "404":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404"
+        "429":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429"
         "500":
           $ref: "#/components/responses/response500"
+        "502":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502"
     get:
       tags:
         - Credential
@@ -409,6 +415,10 @@ paths:
       tags:
         - Credential
       summary: Get an application credential for Developer Portal
+      description: |-
+        For an OAuth credential of an `http_bridge` DCR provider, `oauth.redirect_uris`, `oauth.scope` and
+        `oauth.client_name` are read from the DCR provider on every call, and `oauth.etag` carries its `ETag`.
+        When the DCR provider cannot be read, the request fails; it never falls back to stored data.
       operationId: getApplicationCredential
       security:
         - BearerAuth: []
@@ -420,13 +430,17 @@ paths:
         "200":
           $ref: "#/components/responses/ApplicationCredentialResponse"
         "400":
-          $ref: "#/components/responses/response400"
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400"
         "401":
           $ref: "#/components/responses/response401"
         "404":
-          $ref: "#/components/responses/response404"
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404"
+        "429":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429"
         "500":
           $ref: "#/components/responses/response500"
+        "502":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502"
     put:
       tags:
         - Credential
@@ -448,13 +462,23 @@ paths:
         "200":
           $ref: "#/components/responses/ApplicationCredentialResponse"
         "400":
-          $ref: "#/components/responses/response400"
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400"
         "401":
           $ref: "#/components/responses/response401"
         "404":
-          $ref: "#/components/responses/response404"
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404"
+        "412":
+          description: The `etag` does not match the current client at the DCR provider. The DCR provider's error fields are passed through.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DCRBridgeErrorResponse"
+        "429":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429"
         "500":
           $ref: "#/components/responses/response500"
+        "502":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502"
     delete:
       tags:
         - Credential
@@ -470,13 +494,17 @@ paths:
         "204":
           $ref: "#/components/responses/response204"
         "400":
-          $ref: "#/components/responses/response400"
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400"
         "401":
           $ref: "#/components/responses/response401"
         "404":
-          $ref: "#/components/responses/response404"
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404"
+        "429":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429"
         "500":
           $ref: "#/components/responses/response500"
+        "502":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502"
   "/api/applications/{application_id}/credentials/{credential_id}/regenerate":
     put:
       tags:
@@ -499,13 +527,45 @@ paths:
         "200":
           $ref: "#/components/responses/ApplicationCredentialResponse"
         "400":
-          $ref: "#/components/responses/response400"
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400"
         "401":
           $ref: "#/components/responses/response401"
         "404":
-          $ref: "#/components/responses/response404"
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404"
+        "429":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429"
         "500":
           $ref: "#/components/responses/response500"
+        "502":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502"
+  "/api/applications/{application_id}/credentials/{credential_id}/scopes":
+    get:
+      tags:
+        - Credential
+      summary: List the scopes an OAuth credential can request or keep
+      description: Only supported for OAuth credentials of an `http_bridge` DCR provider. The scopes are read from the provider on every call.
+      operationId: listApplicationCredentialScopes
+      security:
+        - BearerAuth: []
+          DeveloperIDHeader: []
+      parameters:
+        - $ref: "#/components/parameters/ApplicationID"
+        - $ref: "#/components/parameters/ApplicationCredentialID"
+      responses:
+        "200":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/200"
+        "400":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/400"
+        "401":
+          $ref: "#/components/responses/response401"
+        "404":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/404"
+        "429":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/429"
+        "500":
+          $ref: "#/components/responses/response500"
+        "502":
+          $ref: "#/paths/~1api~1dcr_providers~1%7Bdcr_provider_id%7D~1scopes/get/responses/502"
   /api/applications/api_calls:
     get:
       tags:
@@ -585,10 +645,10 @@ paths:
         - System Settings
       summary: Get SMTP server settings status
       operationId: getSMTPServerStatus
+      description: Get SMTP server settings status.
       security:
         - BearerAuth: []
           DeveloperIDHeader: []
-      description: Get SMTP server settings status.
       responses:
         "200":
           $ref: "#/components/responses/SMTPServerSettingsStatusResponse"
@@ -639,13 +699,76 @@ paths:
           $ref: "#/components/responses/response401"
         "500":
           $ref: "#/components/responses/response500"
+  "/api/dcr_providers/{dcr_provider_id}/scopes":
+    get:
+      tags:
+        - DCR Provider
+      summary: List the scopes a DCR provider offers to a new credential
+      description: Only supported for `http_bridge` DCR providers. The scopes are read from the provider on every call.
+      operationId: listDCRProviderScopes
+      security:
+        - BearerAuth: []
+          DeveloperIDHeader: []
+      parameters:
+        - name: dcr_provider_id
+          description: The unique identifier of the DCR provider.
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/ID"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - list
+                  - total
+                properties:
+                  list:
+                    type: array
+                    description: The scopes the DCR provider offers.
+                    items:
+                      $ref: "#/components/schemas/DCRScope"
+                  total:
+                    $ref: "#/components/schemas/Total"
+        "400":
+          description: "Bad request. When the DCR provider rejected the request, its error fields are passed through."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DCRBridgeErrorResponse"
+        "401":
+          $ref: "#/components/responses/response401"
+        "404":
+          description: "The resource, or its client at the DCR provider, was not found."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DCRBridgeErrorResponse"
+        "429":
+          description: The DCR provider is rate limiting requests.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DCRBridgeErrorResponse"
+        "500":
+          $ref: "#/components/responses/response500"
+        "502":
+          description: The DCR provider rejected the credentials configured on the DCR provider.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DCRBridgeErrorResponse"
   /api/approvals:
     get:
       tags:
         - Approval
       summary: List approvals
       operationId: listApprovals
-      description: List pending and processed approval workflow items for the current portal, such as API product subscriptions and developer registrations. Results are scoped to the portal of the request token.
+      description: "List pending and processed approval workflow items for the current portal, such as API product subscriptions and developer registrations. Results are scoped to the portal of the request token."
       parameters:
         - name: status
           in: query
@@ -669,8 +792,8 @@ paths:
           schema:
             type: string
         - name: operator_name
-          in: query
           description: Operator name.
+          in: query
           schema:
             type: string
         - name: applicant_name
@@ -701,13 +824,13 @@ paths:
           $ref: "#/components/responses/response401"
         "500":
           $ref: "#/components/responses/response500"
-  /api/approvals/{approval_id}/accept:
+  "/api/approvals/{approval_id}/accept":
     post:
       tags:
         - Approval
       summary: Accept an approval request
       operationId: acceptApproval
-      description: Approve a specific workflow request and apply the corresponding portal-side change, such as granting an API product subscription or accepting a developer sign-up.
+      description: "Approve a specific workflow request and apply the corresponding portal-side change, such as granting an API product subscription or accepting a developer sign-up."
       parameters:
         - $ref: "#/components/parameters/ApprovalID"
       requestBody:
@@ -727,7 +850,7 @@ paths:
           $ref: "#/components/responses/response404"
         "500":
           $ref: "#/components/responses/response500"
-  /api/approvals/{approval_id}/reject:
+  "/api/approvals/{approval_id}/reject":
     post:
       tags:
         - Approval
@@ -872,6 +995,69 @@ components:
         issuer:
           type: string
           description: The issuer URL of the Authorization Server.
+    DCRScope:
+      type: object
+      required:
+        - scope
+        - name
+        - description
+      properties:
+        scope:
+          type: string
+          description: "The OAuth scope token, as it is written in the space-separated `scope` of a credential."
+          example: "profile"
+        name:
+          type: string
+          description: The human-readable scope title.
+          example: User Profile
+        description:
+          type: string
+          description: What the scope grants access to.
+        extensions:
+          type: object
+          additionalProperties: true
+          description: "Provider-specific scope attributes, passed through from the DCR provider unchanged."
+          example:
+            category: Identity
+            deprecated: false
+            restricted: false
+    DCRBridgeErrorResponse:
+      type: object
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: integer
+          description: The HTTP status code of the error response.
+        message:
+          type: string
+          description: The error message. It is `error_description` when the DCR provider sent one.
+        error:
+          type: string
+          description: "The RFC 7591 error code the DCR provider returned, passed through unchanged."
+          example: invalid_client_metadata
+        error_description:
+          type: string
+          description: "The error description the DCR provider returned, passed through unchanged."
+        errors:
+          type: array
+          description: "The field-level errors the DCR provider returned, passed through unchanged."
+          items:
+            type: object
+            required:
+              - detail
+            properties:
+              pointer:
+                type: string
+                description: The RFC 6901 JSON Pointer to the rejected request field.
+                example: "#/scope"
+              detail:
+                type: string
+                description: A user-facing message about the rejected field.
+              code:
+                type: string
+                description: A machine-readable error code.
     APIProduct:
       description: The API product.
       oneOf:
@@ -1017,7 +1203,8 @@ components:
                           type: string
                           minLength: 1
                           maxLength: 4096
-                          description: The server URL. It should be configured if the server URL is not defined in the OpenAPI spec.
+                          format: http_url
+                          description: The server URL. It must be an absolute `http` or `https` URL. It should be configured if the server URL is not defined in the OpenAPI spec.
                           example: "http://localhost:8080"
                     - type: object
                       required:
@@ -1030,7 +1217,8 @@ components:
                             type: string
                             minLength: 1
                             maxLength: 4096
-                          description: The server URLs. It should be configured if the server URLs are not defined in the OpenAPI spec.
+                            format: http_url
+                          description: The server URLs. Each must be an absolute `http` or `https` URL. It should be configured if the server URLs are not defined in the OpenAPI spec.
                           example:
                             - "http://localhost:8080"
                             - "http://localhost:8081"
@@ -1205,6 +1393,15 @@ components:
                   items:
                     type: string
                     minLength: 1
+                client_name:
+                  type: string
+                  description: The client name at the DCR provider. Only returned when getting a credential of an `http_bridge` DCR provider.
+                scope:
+                  type: string
+                  description: Space-separated OAuth scopes at the DCR provider. Only returned when getting a credential of an `http_bridge` DCR provider.
+                etag:
+                  type: string
+                  description: "The version of the client at the DCR provider, to send back as `oauth.etag` on update. Only returned when getting a credential of an `http_bridge` DCR provider."
     ApplicationCredential:
       description: The application credential.
       allOf:
@@ -1303,6 +1500,10 @@ components:
                   items:
                     type: string
                     minLength: 1
+                scope:
+                  type: string
+                  description: "Space-separated OAuth scopes. Only supported for `http_bridge` DCR providers, which validate it."
+                  example: "openid profile"
     UpdateApplicationCredentialReq:
       description: Update an application credential request.
       type: object
@@ -1356,6 +1557,13 @@ components:
               items:
                 type: string
                 minLength: 1
+            scope:
+              type: string
+              description: "Space-separated OAuth scopes, replacing the current ones. Only supported for `http_bridge` DCR providers, which validate it."
+              example: "openid profile"
+            etag:
+              type: string
+              description: "The `oauth.etag` from reading the credential. When set, the update fails with 412 if the client changed at the DCR provider since. Only used for `http_bridge` DCR providers."
     RegenerateApplicationCredentialReq:
       description: Regenerate an application credential request.
       type: object
@@ -1550,6 +1758,12 @@ components:
         - draft
         - published
       default: draft
+    ApprovalEvent:
+      type: string
+      description: Approval event.
+      enum:
+        - api_product_subscription
+        - developer_registration
     ApprovalStatus:
       type: string
       description: Approval status.
@@ -1563,12 +1777,6 @@ components:
         - accepted
         - rejected
         - cancelled
-    ApprovalEvent:
-      type: string
-      description: Approval event.
-      enum:
-        - api_product_subscription
-        - developer_registration
     ApprovalResourceType:
       type: string
       description: Resource type.

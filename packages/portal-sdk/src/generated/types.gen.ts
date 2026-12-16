@@ -78,6 +78,63 @@ export type DcrProviderForDeveloper = {
     issuer: string;
 };
 
+export type DcrScope = {
+    /**
+     * The OAuth scope token, as it is written in the space-separated `scope` of a credential.
+     */
+    scope: string;
+    /**
+     * The human-readable scope title.
+     */
+    name: string;
+    /**
+     * What the scope grants access to.
+     */
+    description: string;
+    /**
+     * Provider-specific scope attributes, passed through from the DCR provider unchanged.
+     */
+    extensions?: {
+        [key: string]: unknown;
+    };
+};
+
+export type DcrBridgeErrorResponse = {
+    /**
+     * The HTTP status code of the error response.
+     */
+    status: number;
+    /**
+     * The error message. It is `error_description` when the DCR provider sent one.
+     */
+    message: string;
+    /**
+     * The RFC 7591 error code the DCR provider returned, passed through unchanged.
+     */
+    error?: string;
+    /**
+     * The error description the DCR provider returned, passed through unchanged.
+     */
+    error_description?: string;
+    /**
+     * The field-level errors the DCR provider returned, passed through unchanged.
+     */
+    errors?: Array<{
+        /**
+         * The RFC 6901 JSON Pointer to the rejected request field.
+         */
+        pointer?: string;
+        /**
+         * A user-facing message about the rejected field.
+         */
+        detail: string;
+        /**
+         * A machine-readable error code.
+         */
+        code?: string;
+    }>;
+};
+
 /**
  * The API product.
  */
@@ -162,14 +219,14 @@ export type ApiProduct = ({
     visibility: Visibility;
 } & ({
     /**
-     * The server URL. It should be configured if the server URL is not defined in the OpenAPI spec.
+     * The server URL. It must be an absolute `http` or `https` URL. It should be configured if the server URL is not defined in the OpenAPI spec.
      *
      * @deprecated
      */
     server_url: string;
 } | {
     /**
-     * The server URLs. It should be configured if the server URLs are not defined in the OpenAPI spec.
+     * The server URLs. Each must be an absolute `http` or `https` URL. It should be configured if the server URLs are not defined in the OpenAPI spec.
      */
     server_urls: Array<string>;
 }) & {
@@ -314,6 +371,18 @@ export type OAuthApplicationCredentialBasics = ApplicationCredentialBasicsCommon
          * The redirect URIs.
          */
         redirect_uris?: Array<string>;
+        /**
+         * The client name at the DCR provider. Only returned when getting a credential of an `http_bridge` DCR provider.
+         */
+        client_name?: string;
+        /**
+         * Space-separated OAuth scopes at the DCR provider. Only returned when getting a credential of an `http_bridge` DCR provider.
+         */
+        scope?: string;
+        /**
+         * The version of the client at the DCR provider, to send back as `oauth.etag` on update. Only returned when getting a credential of an `http_bridge` DCR provider.
+         */
+        etag?: string;
     };
 };
 
@@ -385,6 +454,10 @@ export type CreateOAuthApplicationCredentialReq = CreateApplicationCredentialReq
          * The redirect URIs.
          */
         redirect_uris?: Array<string>;
+        /**
+         * Space-separated OAuth scopes. Only supported for `http_bridge` DCR providers, which validate it.
+         */
+        scope?: string;
     };
 };
 
@@ -421,6 +494,14 @@ export type UpdateOAuthApplicationCredentialReq = {
          * The redirect URIs.
          */
         redirect_uris?: Array<string>;
+        /**
+         * Space-separated OAuth scopes, replacing the current ones. Only supported for `http_bridge` DCR providers, which validate it.
+         */
+        scope?: string;
+        /**
+         * The `oauth.etag` from reading the credential. When set, the update fails with 412 if the client changed at the DCR provider since. Only used for `http_bridge` DCR providers.
+         */
+        etag?: string;
     };
 };
 
@@ -564,6 +645,16 @@ export const ApiProductStatus = { DRAFT: 'draft', PUBLISHED: 'published' } as co
 export type ApiProductStatus = typeof ApiProductStatus[keyof typeof ApiProductStatus];
 
 /**
+ * Approval event.
+ */
+export const ApprovalEvent = { API_PRODUCT_SUBSCRIPTION: 'api_product_subscription', DEVELOPER_REGISTRATION: 'developer_registration' } as const;
+
+/**
+ * Approval event.
+ */
+export type ApprovalEvent = typeof ApprovalEvent[keyof typeof ApprovalEvent];
+
+/**
  * Approval status.
  */
 export const ApprovalStatus = { PENDING: 'pending', FINISHED: 'finished' } as const;
@@ -586,16 +677,6 @@ export const ApprovalResult = {
  * Approval outcome.
  */
 export type ApprovalResult = typeof ApprovalResult[keyof typeof ApprovalResult];
-
-/**
- * Approval event.
- */
-export const ApprovalEvent = { API_PRODUCT_SUBSCRIPTION: 'api_product_subscription', DEVELOPER_REGISTRATION: 'developer_registration' } as const;
-
-/**
- * Approval event.
- */
-export type ApprovalEvent = typeof ApprovalEvent[keyof typeof ApprovalEvent];
 
 /**
  * Resource type.
@@ -1771,18 +1852,9 @@ export type CreateApplicationCredentialData = {
 
 export type CreateApplicationCredentialErrors = {
     /**
-     * Bad request.
+     * Bad request. When the DCR provider rejected the request, its error fields are passed through.
      */
-    400: {
-        /**
-         * The HTTP status code of the error response.
-         */
-        status: 400;
-        /**
-         * The error message.
-         */
-        message: string;
-    };
+    400: DcrBridgeErrorResponse;
     /**
      * Unauthorized.
      */
@@ -1797,9 +1869,21 @@ export type CreateApplicationCredentialErrors = {
         message: string;
     };
     /**
+     * The resource, or its client at the DCR provider, was not found.
+     */
+    404: DcrBridgeErrorResponse;
+    /**
+     * The DCR provider is rate limiting requests.
+     */
+    429: DcrBridgeErrorResponse;
+    /**
      * Internal server error.
      */
     500: unknown;
+    /**
+     * The DCR provider rejected the credentials configured on the DCR provider.
+     */
+    502: DcrBridgeErrorResponse;
 };
 
 export type CreateApplicationCredentialError = CreateApplicationCredentialErrors[keyof CreateApplicationCredentialErrors];
@@ -1825,18 +1909,9 @@ export type DeleteApplicationCredentialData = {
 
 export type DeleteApplicationCredentialErrors = {
     /**
-     * Bad request.
+     * Bad request. When the DCR provider rejected the request, its error fields are passed through.
      */
-    400: {
-        /**
-         * The HTTP status code of the error response.
-         */
-        status: 400;
-        /**
-         * The error message.
-         */
-        message: string;
-    };
+    400: DcrBridgeErrorResponse;
     /**
      * Unauthorized.
      */
@@ -1851,22 +1926,21 @@ export type DeleteApplicationCredentialErrors = {
         message: string;
     };
     /**
-     * Resource not found.
+     * The resource, or its client at the DCR provider, was not found.
      */
-    404: {
-        /**
-         * The HTTP status code of the error response.
-         */
-        status: 404;
-        /**
-         * The error message.
-         */
-        message: string;
-    };
+    404: DcrBridgeErrorResponse;
+    /**
+     * The DCR provider is rate limiting requests.
+     */
+    429: DcrBridgeErrorResponse;
     /**
      * Internal server error.
      */
     500: unknown;
+    /**
+     * The DCR provider rejected the credentials configured on the DCR provider.
+     */
+    502: DcrBridgeErrorResponse;
 };
 
 export type DeleteApplicationCredentialError = DeleteApplicationCredentialErrors[keyof DeleteApplicationCredentialErrors];
@@ -1895,18 +1969,9 @@ export type GetApplicationCredentialData = {
 
 export type GetApplicationCredentialErrors = {
     /**
-     * Bad request.
+     * Bad request. When the DCR provider rejected the request, its error fields are passed through.
      */
-    400: {
-        /**
-         * The HTTP status code of the error response.
-         */
-        status: 400;
-        /**
-         * The error message.
-         */
-        message: string;
-    };
+    400: DcrBridgeErrorResponse;
     /**
      * Unauthorized.
      */
@@ -1921,22 +1986,21 @@ export type GetApplicationCredentialErrors = {
         message: string;
     };
     /**
-     * Resource not found.
+     * The resource, or its client at the DCR provider, was not found.
      */
-    404: {
-        /**
-         * The HTTP status code of the error response.
-         */
-        status: 404;
-        /**
-         * The error message.
-         */
-        message: string;
-    };
+    404: DcrBridgeErrorResponse;
+    /**
+     * The DCR provider is rate limiting requests.
+     */
+    429: DcrBridgeErrorResponse;
     /**
      * Internal server error.
      */
     500: unknown;
+    /**
+     * The DCR provider rejected the credentials configured on the DCR provider.
+     */
+    502: DcrBridgeErrorResponse;
 };
 
 export type GetApplicationCredentialError = GetApplicationCredentialErrors[keyof GetApplicationCredentialErrors];
@@ -1962,18 +2026,9 @@ export type UpsertApplicationCredentialData = {
 
 export type UpsertApplicationCredentialErrors = {
     /**
-     * Bad request.
+     * Bad request. When the DCR provider rejected the request, its error fields are passed through.
      */
-    400: {
-        /**
-         * The HTTP status code of the error response.
-         */
-        status: 400;
-        /**
-         * The error message.
-         */
-        message: string;
-    };
+    400: DcrBridgeErrorResponse;
     /**
      * Unauthorized.
      */
@@ -1988,22 +2043,25 @@ export type UpsertApplicationCredentialErrors = {
         message: string;
     };
     /**
-     * Resource not found.
+     * The resource, or its client at the DCR provider, was not found.
      */
-    404: {
-        /**
-         * The HTTP status code of the error response.
-         */
-        status: 404;
-        /**
-         * The error message.
-         */
-        message: string;
-    };
+    404: DcrBridgeErrorResponse;
+    /**
+     * The `etag` does not match the current client at the DCR provider. The DCR provider's error fields are passed through.
+     */
+    412: DcrBridgeErrorResponse;
+    /**
+     * The DCR provider is rate limiting requests.
+     */
+    429: DcrBridgeErrorResponse;
     /**
      * Internal server error.
      */
     500: unknown;
+    /**
+     * The DCR provider rejected the credentials configured on the DCR provider.
+     */
+    502: DcrBridgeErrorResponse;
 };
 
 export type UpsertApplicationCredentialError = UpsertApplicationCredentialErrors[keyof UpsertApplicationCredentialErrors];
@@ -2029,18 +2087,9 @@ export type RegenerateApplicationCredentialData = {
 
 export type RegenerateApplicationCredentialErrors = {
     /**
-     * Bad request.
+     * Bad request. When the DCR provider rejected the request, its error fields are passed through.
      */
-    400: {
-        /**
-         * The HTTP status code of the error response.
-         */
-        status: 400;
-        /**
-         * The error message.
-         */
-        message: string;
-    };
+    400: DcrBridgeErrorResponse;
     /**
      * Unauthorized.
      */
@@ -2055,22 +2104,21 @@ export type RegenerateApplicationCredentialErrors = {
         message: string;
     };
     /**
-     * Resource not found.
+     * The resource, or its client at the DCR provider, was not found.
      */
-    404: {
-        /**
-         * The HTTP status code of the error response.
-         */
-        status: 404;
-        /**
-         * The error message.
-         */
-        message: string;
-    };
+    404: DcrBridgeErrorResponse;
+    /**
+     * The DCR provider is rate limiting requests.
+     */
+    429: DcrBridgeErrorResponse;
     /**
      * Internal server error.
      */
     500: unknown;
+    /**
+     * The DCR provider rejected the credentials configured on the DCR provider.
+     */
+    502: DcrBridgeErrorResponse;
 };
 
 export type RegenerateApplicationCredentialError = RegenerateApplicationCredentialErrors[keyof RegenerateApplicationCredentialErrors];
@@ -2080,6 +2128,69 @@ export type RegenerateApplicationCredentialResponses = {
 };
 
 export type RegenerateApplicationCredentialResponse = RegenerateApplicationCredentialResponses[keyof RegenerateApplicationCredentialResponses];
+
+export type ListApplicationCredentialScopesData = {
+    body?: never;
+    path: {
+        application_id: Id;
+        /**
+         * The unique identifier of the application credential.
+         */
+        credential_id: Id;
+    };
+    query?: never;
+    url: '/api/applications/{application_id}/credentials/{credential_id}/scopes';
+};
+
+export type ListApplicationCredentialScopesErrors = {
+    /**
+     * Bad request. When the DCR provider rejected the request, its error fields are passed through.
+     */
+    400: DcrBridgeErrorResponse;
+    /**
+     * Unauthorized.
+     */
+    401: {
+        /**
+         * The HTTP status code of the error response.
+         */
+        status: 401;
+        /**
+         * The error message.
+         */
+        message: string;
+    };
+    /**
+     * The resource, or its client at the DCR provider, was not found.
+     */
+    404: DcrBridgeErrorResponse;
+    /**
+     * The DCR provider is rate limiting requests.
+     */
+    429: DcrBridgeErrorResponse;
+    /**
+     * Internal server error.
+     */
+    500: unknown;
+    /**
+     * The DCR provider rejected the credentials configured on the DCR provider.
+     */
+    502: DcrBridgeErrorResponse;
+};
+
+export type ListApplicationCredentialScopesError = ListApplicationCredentialScopesErrors[keyof ListApplicationCredentialScopesErrors];
+
+export type ListApplicationCredentialScopesResponses = {
+    200: {
+        /**
+         * The scopes the DCR provider offers.
+         */
+        list: Array<DcrScope>;
+        total: Total;
+    };
+};
+
+export type ListApplicationCredentialScopesResponse = ListApplicationCredentialScopesResponses[keyof ListApplicationCredentialScopesResponses];
 
 export type GetApiCallsData = {
     body?: never;
@@ -2454,6 +2565,68 @@ export type ListDcrProvidersResponses = {
 };
 
 export type ListDcrProvidersResponse = ListDcrProvidersResponses[keyof ListDcrProvidersResponses];
+
+export type ListDcrProviderScopesData = {
+    body?: never;
+    path: {
+        /**
+         * The unique identifier of the DCR provider.
+         */
+        dcr_provider_id: Id;
+    };
+    query?: never;
+    url: '/api/dcr_providers/{dcr_provider_id}/scopes';
+};
+
+export type ListDcrProviderScopesErrors = {
+    /**
+     * Bad request. When the DCR provider rejected the request, its error fields are passed through.
+     */
+    400: DcrBridgeErrorResponse;
+    /**
+     * Unauthorized.
+     */
+    401: {
+        /**
+         * The HTTP status code of the error response.
+         */
+        status: 401;
+        /**
+         * The error message.
+         */
+        message: string;
+    };
+    /**
+     * The resource, or its client at the DCR provider, was not found.
+     */
+    404: DcrBridgeErrorResponse;
+    /**
+     * The DCR provider is rate limiting requests.
+     */
+    429: DcrBridgeErrorResponse;
+    /**
+     * Internal server error.
+     */
+    500: unknown;
+    /**
+     * The DCR provider rejected the credentials configured on the DCR provider.
+     */
+    502: DcrBridgeErrorResponse;
+};
+
+export type ListDcrProviderScopesError = ListDcrProviderScopesErrors[keyof ListDcrProviderScopesErrors];
+
+export type ListDcrProviderScopesResponses = {
+    200: {
+        /**
+         * The scopes the DCR provider offers.
+         */
+        list: Array<DcrScope>;
+        total: Total;
+    };
+};
+
+export type ListDcrProviderScopesResponse = ListDcrProviderScopesResponses[keyof ListDcrProviderScopesResponses];
 
 export type ListApprovalsData = {
     body?: never;
