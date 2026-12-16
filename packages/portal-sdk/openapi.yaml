@@ -1005,11 +1005,11 @@ components:
         scope:
           type: string
           description: "The OAuth scope token, as it is written in the space-separated `scope` of a credential."
-          example: "employee:name"
+          example: "profile"
         name:
           type: string
           description: The human-readable scope title.
-          example: Employee Name (Read)
+          example: User Profile
         description:
           type: string
           description: What the scope grants access to.
@@ -1018,7 +1018,7 @@ components:
           additionalProperties: true
           description: "Provider-specific scope attributes, passed through from the DCR provider unchanged."
           example:
-            category: Employee
+            category: Identity
             deprecated: false
             restricted: false
     DCRBridgeErrorResponse:
@@ -1503,7 +1503,7 @@ components:
                 scope:
                   type: string
                   description: "Space-separated OAuth scopes. Only supported for `http_bridge` DCR providers, which validate it."
-                  example: "openid employee:name"
+                  example: "openid profile"
     UpdateApplicationCredentialReq:
       description: Update an application credential request.
       type: object
@@ -1560,7 +1560,7 @@ components:
             scope:
               type: string
               description: "Space-separated OAuth scopes, replacing the current ones. Only supported for `http_bridge` DCR providers, which validate it."
-              example: "openid employee:name"
+              example: "openid profile"
             etag:
               type: string
               description: "The `oauth.etag` from reading the credential. When set, the update fails with 412 if the client changed at the DCR provider since. Only used for `http_bridge` DCR providers."
