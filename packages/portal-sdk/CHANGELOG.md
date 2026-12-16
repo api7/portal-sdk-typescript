@@ -1,3 +1,9 @@
+## 2.1.0 (2026-12-16)
+
+### 🚀 Features
+
+- feat(portal-sdk): sync with the developer portal API for DCR HTTP bridge scopes and pass API error details through APIError ([#20](https://github.com/api7/portal-sdk-typescript/pull/20))
+
 ## 2.0.1 (2026-09-09)
 
 ### 🩹 Fixes
