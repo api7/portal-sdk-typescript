@@ -22,7 +22,7 @@ export class DeveloperAPI {
    */
   public async create(data: CreateDeveloperReq): Promise<Developer> {
     return transformResponse(
-      await createDeveloper({ client: this.client, body: data })
+      await createDeveloper({ client: this.client, body: data }),
     );
   }
 
@@ -34,10 +34,10 @@ export class DeveloperAPI {
    * @since 3.9.0
    */
   public async list(
-    query?: ListDevelopersData['query']
+    query?: ListDevelopersData['query'],
   ): Promise<ListDevelopersResponses['200']> {
     return transformResponse(
-      await listDevelopers({ client: this.client, query })
+      await listDevelopers({ client: this.client, query }),
     );
   }
 
@@ -49,7 +49,10 @@ export class DeveloperAPI {
    */
   public async delete(id: string): Promise<void> {
     transformResponse(
-      await deleteDeveloper({ client: this.client, path: { developer_id: id } })
+      await deleteDeveloper({
+        client: this.client,
+        path: { developer_id: id },
+      }),
     );
   }
 }

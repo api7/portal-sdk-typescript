@@ -62,8 +62,8 @@ export class APIError extends Error {
         errorMsg
           ? errorMsg
           : error.status
-          ? `with status code ${error.status}`
-          : error.message
+            ? `with status code ${error.status}`
+            : error.message
       }`,
       error.status ?? 0,
       error.config?.method?.toUpperCase() ?? '',

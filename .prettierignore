@@ -7,3 +7,7 @@
 /packages/portal-sdk/src/generated
 
 .nx/self-healing
+# Managed by pnpm and nx, rewritten by their own tooling.
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
+/packages/portal-sdk/CHANGELOG.md

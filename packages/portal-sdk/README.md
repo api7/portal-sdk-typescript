@@ -21,7 +21,7 @@ This package supports both ESM and CJS.
 Call APIs directly from your backend, e.g. within a server function.
 
 ```typescript
-import { API7Portal } from '@api7/portal-sdk'
+import { API7Portal } from '@api7/portal-sdk';
 
 const client = new API7Portal({
   endpoint: 'https://portal.example.com',
@@ -55,20 +55,20 @@ console.log(apps);
 
 This SDK targets API7 Enterprise 3.9+. Minimum version per feature:
 
-| Feature | Client property | 3.9.x | 3.10.x |
-| --- | --- | --- | --- |
-| API Products | `apiProduct` | 3.9.0 | 3.10.0 |
-| Applications | `application` | 3.9.0 | 3.10.0 |
-| Application Credentials | `application.credential` | 3.9.0 | 3.10.0 |
-| Credentials (cross-application) | `credential` | 3.9.0 | 3.10.0 |
-| Subscriptions | `subscription` | 3.9.0 | 3.10.0 |
-| Developers | `developer` | 3.9.0 | 3.10.0 |
-| Approvals | `approval` | 3.9.14 | 3.10.1 |
-| DCR Providers | `dcrProvider` | 3.9.0 | 3.10.0 |
-| DCR Provider Scopes | `dcrProvider.listScopes` | - | 3.10.13 |
-| Application Credential Scopes | `application.credential.listScopes` | - | 3.10.13 |
-| Labels | `misc` | 3.9.0 | 3.10.0 |
-| System Settings | `systemSetting` | 3.9.0 | 3.10.0 |
+| Feature                         | Client property                     | 3.9.x  | 3.10.x  |
+| ------------------------------- | ----------------------------------- | ------ | ------- |
+| API Products                    | `apiProduct`                        | 3.9.0  | 3.10.0  |
+| Applications                    | `application`                       | 3.9.0  | 3.10.0  |
+| Application Credentials         | `application.credential`            | 3.9.0  | 3.10.0  |
+| Credentials (cross-application) | `credential`                        | 3.9.0  | 3.10.0  |
+| Subscriptions                   | `subscription`                      | 3.9.0  | 3.10.0  |
+| Developers                      | `developer`                         | 3.9.0  | 3.10.0  |
+| Approvals                       | `approval`                          | 3.9.14 | 3.10.1  |
+| DCR Providers                   | `dcrProvider`                       | 3.9.0  | 3.10.0  |
+| DCR Provider Scopes             | `dcrProvider.listScopes`            | -      | 3.10.13 |
+| Application Credential Scopes   | `application.credential.listScopes` | -      | 3.10.13 |
+| Labels                          | `misc`                              | 3.9.0  | 3.10.0  |
+| System Settings                 | `systemSetting`                     | 3.9.0  | 3.10.0  |
 
 Method-level detail lives in each method's `@since` JSDoc tag.
 
@@ -78,13 +78,18 @@ When you call an API, APIError is the only type of error expected to be thrown, 
 You can access the request and response there, and also access the underlying AxiosError when needed.
 
 ```typescript
-import { APIError } from '@api7/portal-sdk'
+import { APIError } from '@api7/portal-sdk';
 
 try {
   const apps = await client.apiProduct.list();
 } catch (error) {
   if (APIError.isAPIError(error)) {
-    console.error('API Error:', error.message, 'Status Code:', error.statusCode);
+    console.error(
+      'API Error:',
+      error.message,
+      'Status Code:',
+      error.statusCode,
+    );
     console.error('Underlying Error:', error.rawError()); // Access the underlying AxiosError
   } else {
     console.error('Unexpected Error:', error);
