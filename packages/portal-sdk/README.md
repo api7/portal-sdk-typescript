@@ -65,6 +65,8 @@ This SDK targets API7 Enterprise 3.9+. Minimum version per feature:
 | Developers | `developer` | 3.9.0 | 3.10.0 |
 | Approvals | `approval` | 3.9.14 | 3.10.1 |
 | DCR Providers | `dcrProvider` | 3.9.0 | 3.10.0 |
+| DCR Provider Scopes | `dcrProvider.listScopes` | - | 3.10.13 |
+| Application Credential Scopes | `application.credential.listScopes` | - | 3.10.13 |
 | Labels | `misc` | 3.9.0 | 3.10.0 |
 | System Settings | `systemSetting` | 3.9.0 | 3.10.0 |
 

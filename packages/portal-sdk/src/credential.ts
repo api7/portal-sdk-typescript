@@ -169,6 +169,7 @@ export class ApplicationCredentialAPI {
    * @param credentialId The credential ID.
    * @returns The list of scopes.
    * @throws {APIError} If the API request fails or network error occurs.
+   * @since 3.10.13
    */
   public async listScopes(
     applicationId: string,

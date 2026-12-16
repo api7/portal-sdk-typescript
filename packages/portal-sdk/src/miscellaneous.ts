@@ -35,6 +35,7 @@ export class DCRProviderAPI {
    * @param dcrProviderId The DCR provider ID.
    * @returns The list of scopes.
    * @throws {APIError} If the API request fails or network error occurs.
+   * @since 3.10.13
    */
   public async listScopes(
     dcrProviderId: string,
