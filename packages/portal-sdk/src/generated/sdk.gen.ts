@@ -313,7 +313,7 @@ export const listDcrProviderScopes = <ThrowOnError extends boolean = false>(opti
 /**
  * List approvals
  *
- * List pending and processed approval workflow items for the current portal, such as API product subscriptions and developer registrations. Results are scoped to the portal of the request token.
+ * List pending and processed approval workflow items for the current portal, such as API product subscriptions. Results are scoped to the portal of the request token.
  */
 export const listApprovals = <ThrowOnError extends boolean = false>(options?: Options<ListApprovalsData, ThrowOnError>): RequestResult<ListApprovalsResponses, ListApprovalsErrors, ThrowOnError> => (options?.client ?? client).get<ListApprovalsResponses, ListApprovalsErrors, ThrowOnError>({
     responseTransformer: listApprovalsResponseTransformer,
@@ -325,7 +325,7 @@ export const listApprovals = <ThrowOnError extends boolean = false>(options?: Op
 /**
  * Accept an approval request
  *
- * Approve a specific workflow request and apply the corresponding portal-side change, such as granting an API product subscription or accepting a developer sign-up.
+ * Approve a specific workflow request and apply the corresponding portal-side change, such as granting an API product subscription.
  */
 export const acceptApproval = <ThrowOnError extends boolean = false>(options: Options<AcceptApprovalData, ThrowOnError>): RequestResult<AcceptApprovalResponses, AcceptApprovalErrors, ThrowOnError> => (options.client ?? client).post<AcceptApprovalResponses, AcceptApprovalErrors, ThrowOnError>({
     url: '/api/approvals/{approval_id}/accept',
