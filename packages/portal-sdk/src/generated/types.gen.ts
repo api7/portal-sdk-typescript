@@ -647,7 +647,7 @@ export type ApiProductStatus = typeof ApiProductStatus[keyof typeof ApiProductSt
 /**
  * Approval event.
  */
-export const ApprovalEvent = { API_PRODUCT_SUBSCRIPTION: 'api_product_subscription', DEVELOPER_REGISTRATION: 'developer_registration' } as const;
+export const ApprovalEvent = { API_PRODUCT_SUBSCRIPTION: 'api_product_subscription' } as const;
 
 /**
  * Approval event.
@@ -681,7 +681,7 @@ export type ApprovalResult = typeof ApprovalResult[keyof typeof ApprovalResult];
 /**
  * Resource type.
  */
-export const ApprovalResourceType = { API_PRODUCT: 'api_product', DEVELOPER: 'developer' } as const;
+export const ApprovalResourceType = { API_PRODUCT: 'api_product' } as const;
 
 /**
  * Resource type.

@@ -768,7 +768,7 @@ paths:
         - Approval
       summary: List approvals
       operationId: listApprovals
-      description: "List pending and processed approval workflow items for the current portal, such as API product subscriptions and developer registrations. Results are scoped to the portal of the request token."
+      description: "List pending and processed approval workflow items for the current portal, such as API product subscriptions. Results are scoped to the portal of the request token."
       parameters:
         - name: status
           in: query
@@ -830,7 +830,7 @@ paths:
         - Approval
       summary: Accept an approval request
       operationId: acceptApproval
-      description: "Approve a specific workflow request and apply the corresponding portal-side change, such as granting an API product subscription or accepting a developer sign-up."
+      description: "Approve a specific workflow request and apply the corresponding portal-side change, such as granting an API product subscription."
       parameters:
         - $ref: "#/components/parameters/ApprovalID"
       requestBody:
@@ -1763,7 +1763,6 @@ components:
       description: Approval event.
       enum:
         - api_product_subscription
-        - developer_registration
     ApprovalStatus:
       type: string
       description: Approval status.
@@ -1782,7 +1781,6 @@ components:
       description: Resource type.
       enum:
         - api_product
-        - developer
     ApprovalActionReq:
       type: object
       properties:
